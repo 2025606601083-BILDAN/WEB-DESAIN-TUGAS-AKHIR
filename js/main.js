@@ -1,14 +1,23 @@
-// script yang dipakai di semua halaman: dark mode, menu hp, animasi reveal, modal
-// dipanggil paling akhir sebelum </body>
+// Script umum semua halaman: dark mode, menu mobile, reveal scroll, modal, dan toast
 
 document.addEventListener("DOMContentLoaded", function () {
-  // ----- dark mode -----
-  // simpen preferensi di localStorage biar nyala terus
+  const ICON_BULAN =
+    '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  const ICON_MATAHARI =
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+  const ICON_MENU =
+    '<svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+  const ICON_TUTUP =
+    '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+  // Dark mode
   const btnMode = document.getElementById("btnMode");
-  const icon = document.getElementById("iconMode");
+  const iconMode = document.getElementById("iconMode");
 
   function pasangIcon(dark) {
-    if (icon) icon.textContent = dark ? "☀️" : "🌙";
+    if (iconMode) {
+      iconMode.innerHTML = dark ? ICON_MATAHARI : ICON_BULAN;
+    }
   }
 
   let modeGelap = localStorage.getItem("modeGelap") === "1";
@@ -26,64 +35,70 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ----- menu hamburger buat hp -----
+  // Menu mobile
   const btnHamburger = document.getElementById("btnHamburger");
   const navMenu = document.getElementById("navMenu");
 
   if (btnHamburger && navMenu) {
+    btnHamburger.innerHTML = ICON_MENU;
     btnHamburger.addEventListener("click", function () {
-      navMenu.classList.toggle("buka");
+      const terbuka = navMenu.classList.toggle("buka");
+      btnHamburger.innerHTML = terbuka ? ICON_TUTUP : ICON_MENU;
     });
 
-    // tutup menu lagi klik link
-    navMenu.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
+    navMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
         navMenu.classList.remove("buka");
+        btnHamburger.innerHTML = ICON_MENU;
       });
     });
   }
 
-  // ----- tandain nav yang aktif sesuai nama file -----
+  // Tandai halaman aktif di navbar
   const halamanIni = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-menu a").forEach(function (a) {
-    const target = a.getAttribute("href");
-    if (target === halamanIni) a.classList.add("aktif");
+  document.querySelectorAll(".nav-menu a").forEach(function (link) {
+    if (link.getAttribute("href") === halamanIni) {
+      link.classList.add("aktif");
+    }
   });
 
-  // ----- animasi reveal pas discroll -----
+  // Animasi muncul saat di-scroll
   const reveals = document.querySelectorAll(".reveal");
-  if (reveals.length) {
-    const io = new IntersectionObserver(
+  if (reveals.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
       function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add("tampak");
-            io.unobserve(e.target);
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("tampak");
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     reveals.forEach(function (el) {
-      io.observe(el);
+      observer.observe(el);
+    });
+  } else {
+    reveals.forEach(function (el) {
+      el.classList.add("tampak");
     });
   }
 
-  // ----- modal umum (dipanggil dari mana aja) -----
+  // Modal pop-up
   window.bukaModal = function (id) {
-    const m = document.getElementById(id);
-    if (m) m.classList.add("buka");
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add("buka");
   };
 
   window.tutupModal = function (id) {
-    const m = document.getElementById(id);
-    if (m) m.classList.remove("buka");
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.remove("buka");
   };
 
-  // tutup modal kalau klik overlay di luar box
-  document.querySelectorAll(".modal-overlay").forEach(function (m) {
-    m.addEventListener("click", function (e) {
-      if (e.target === m) m.classList.remove("buka");
+  document.querySelectorAll(".modal-overlay").forEach(function (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) modal.classList.remove("buka");
     });
   });
 
@@ -93,20 +108,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ----- toast sederhana -----
-  let toastTimer;
-  window.showToast = function (pesan) {
-    let t = document.querySelector(".toast");
-    if (!t) {
-      t = document.createElement("div");
-      t.className = "toast";
-      document.body.appendChild(t);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal-overlay.buka").forEach(function (m) {
+        m.classList.remove("buka");
+      });
     }
-    t.textContent = pesan;
-    t.classList.add("muncul");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      t.classList.remove("muncul");
+  });
+
+  // Toast notifikasi
+  window.showToast = function (pesan, tipe) {
+    let wrapper = document.getElementById("wrapperToast");
+    if (!wrapper) {
+      wrapper = document.createElement("div");
+      wrapper.id = "wrapperToast";
+      document.body.appendChild(wrapper);
+    }
+    const toast = document.createElement("div");
+    toast.className = "toast" + (tipe ? " " + tipe : "");
+    toast.textContent = pesan;
+    wrapper.appendChild(toast);
+
+    setTimeout(function () {
+      toast.style.opacity = "0";
+      toast.style.transition = "opacity 0.25s ease";
+      setTimeout(function () {
+        toast.remove();
+      }, 260);
     }, 2500);
   };
 });

@@ -3,252 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Layanan & Kapster — Rapih. Barbershop</title>
+  <title>Layanan &amp; Hairstylist - SAKSU Salon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    /* Bar kontrol filter kategori */
-    .area-filter {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .area-filter .chips {
-      margin-bottom: 0;
-    }
-
-    .angka-chip {
-      display: inline-block;
-      font-size: 0.78rem;
-      opacity: 0.75;
-      margin-left: 4px;
-    }
-
-    .teks-total {
-      font-size: 0.88rem;
-      color: var(--abu);
-    }
-
-    /* Kartu layanan yang diperbarui */
-    .kartu-layanan {
-      display: flex;
-      flex-direction: column;
-      background: var(--putih);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .kartu-layanan:hover {
-      transform: translateY(-6px);
-      border-color: var(--kuning);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
-    }
-
-    .kartu-layanan .foto {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-    }
-
-    .kartu-layanan .foto img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .kartu-layanan:hover .foto img {
-      transform: scale(1.06);
-    }
-
-    .label-jenis {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--putih);
-      color: var(--gelap);
-      border: 1px solid var(--border);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-      text-transform: capitalize;
-    }
-
-    .kartu-layanan .isi-layanan {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 20px;
-    }
-
-    .kartu-layanan .isi-layanan h3 {
-      font-family: var(--font-judul);
-      color: var(--gelap);
-      margin-bottom: 8px;
-    }
-
-    .kartu-layanan .isi-layanan p {
-      color: var(--abu);
-      font-size: 0.92rem;
-      line-height: 1.55;
-      margin-bottom: 18px;
-      flex: 1;
-    }
-
-    .kartu-layanan .meta-layanan {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--abu);
-    }
-
-    .tombol-book {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--krem);
-      color: var(--gelap);
-      border: 1px solid var(--border);
-      padding: 6px 13px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .kartu-layanan:hover .tombol-book {
-      background: var(--kuning);
-      color: #18181b;
-      border-color: var(--kuning);
-    }
-  </style>
 </head>
 <body>
 
   <nav class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">Rapih<span>.</span></a>
+      <a href="index.html" class="logo">Saksu<span>.</span></a>
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html">Beranda</a></li>
-        <li><a href="layanan.html">Layanan & Kapster</a></li>
+        <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
         <li><a href="booking.html">Booking</a></li>
         <li><a href="konfirmasi.html">Konfirmasi</a></li>
-        <li><a href="tentang.html">Tentang & Kontak</a></li>
+        <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
       </ul>
       <div class="nav-aksi">
-        <button id="btnMode" title="Ganti mode terang/gelap"><span id="iconMode">🌙</span></button>
-        <a href="booking.html" class="btn btn-utama" style="padding:9px 18px;">Booking Sekarang</a>
-        <button id="btnHamburger" title="Menu">☰</button>
+        <button type="button" id="btnMode" title="Ganti mode terang/gelap"><span id="iconMode"></span></button>
+        <a href="booking.html" class="btn btn-utama nav-cta">Booking Sekarang</a>
+        <button type="button" id="btnHamburger" title="Menu"></button>
       </div>
     </div>
   </nav>
 
-  <!-- ===== daftar layanan + filter kategori ===== -->
-  <section>
-    <div class="container">
-      <div class="section-head">
-        <span class="label">Daftar Layanan</span>
-        <h2>Pilih perawatan sesuai gayamu</h2>
-        <p>Harga tertera sudah bersih tanpa biaya tambahan. Klik kartu layanan untuk langsung atur jadwal booking.</p>
-      </div>
+  <main>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Daftar Layanan</span>
+          <h2>Pilih layanan yang kamu butuhin</h2>
+          <p>Semua harga sudah bersih tanpa tambahan biaya di kasir. Klik salah satu layanan untuk langsung lanjut ke halaman booking.</p>
+        </div>
 
-      <!-- tombol filter kategori, digenerate dari js -->
-      <div class="area-filter">
-        <div class="chips" id="filterChips"></div>
+        <div class="area-filter">
+          <div class="chips" id="filterChips"></div>
+          <div class="kotak-cari">
+            <input type="search" id="cariLayanan" placeholder="Cari nama layanan...">
+          </div>
+        </div>
+
         <span class="info-jumlah" id="infoJumlah"></span>
+        <div class="grid-3" id="layananGrid"></div>
       </div>
+    </section>
 
-      <div class="grid-3" id="layananGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===== tim kapster ===== -->
-  <section style="background:var(--putih); border-top:1px solid var(--border);">
-    <div class="container">
-      <div class="section-head">
-        <span class="label">Tim Kami</span>
-        <h2>Kenalan sama kapsternya dulu, yuk</h2>
-        <p>Rating diambil dari ulasan pelanggan asli setelah selesai dilayani.</p>
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Tim Hairstylist</span>
+          <h2>Kenalan sama Hairstylist kami dulu</h2>
+          <p>Rating di bawah diambil dari penilaian pelanggan setelah potong. Kamu bisa langsung booking dengan Hairstylist pilihanmu.</p>
+        </div>
+        <div class="grid-4" id="hairstylistGrid"></div>
       </div>
-      <div class="grid-3" id="stylistGrid"></div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html" class="logo">Rapih<span>.</span></a>
-          <p style="margin-top:10px;">Barbershop & salon yang percaya bahwa penampilan rapih itu bukan gaya-gayaan, tapi bentuk menghargai diri sendiri.</p>
+          <a href="index.html" class="logo">Saksu<span>.</span></a>
+          <p style="margin-top:10px;">Salon di Pringsewu, salonnya Gen Milenial, pulang langsung rapi.</p>
         </div>
         <div>
           <h4>Halaman</h4>
           <ul>
             <li><a href="index.html">Beranda</a></li>
-            <li><a href="layanan.html">Layanan & Kapster</a></li>
+            <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
             <li><a href="booking.html">Booking</a></li>
-            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="konfirmasi.html">Konfirmasi</a></li>
+            <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
           </ul>
         </div>
         <div>
           <h4>Kontak</h4>
           <ul>
-            <li>Jl. Cihampelas No. 27, Bandung</li>
+            <li>Jl. Veteran No. 60, Pringsewu, Lampung 35373</li>
             <li>WA: 0812-3456-7890</li>
-            <li>hello@rapih-barbershop.id</li>
+            <li>IG: @saksu.salon</li>
+            <li>hello@saksu.id</li>
           </ul>
         </div>
       </div>
-      <div class="copyright">© 2026 Rapih. Barbershop · Kelompok 1 — Tugas Proyek Akhir Desain Web</div>
+      <div class="copyright">2026 SAKSU Salon — salon by kelompok satu</div>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // ----- filter kategori layanan -----
     const grid = document.getElementById("layananGrid");
     const chipsWrap = document.getElementById("filterChips");
     const infoJumlah = document.getElementById("infoJumlah");
-    let filterAktif = "semua";
+    const inputCari = document.getElementById("cariLayanan");
 
-    function kumpulkanKategori() {
-      const set = ["semua"];
+    let filterAktif = "semua";
+    let kataKunci = "";
+
+    function ambilKategori() {
+      const list = ["semua"];
       LAYANAN.forEach(function (item) {
-        if (!set.includes(item.kategori)) set.push(item.kategori);
+        if (!list.includes(item.kategori)) list.push(item.kategori);
       });
-      return set;
+      return list;
     }
 
-    function hitungItemKategori(kategori) {
-      if (kategori === "semua") return LAYANAN.length;
+    function hitungKategori(kat) {
+      if (kat === "semua") return LAYANAN.length;
       return LAYANAN.filter(function (item) {
-        return item.kategori === kategori;
+        return item.kategori === kat;
       }).length;
     }
 
     function gambarChips() {
       chipsWrap.innerHTML = "";
-      kumpulkanKategori().forEach(function (kat) {
+      ambilKategori().forEach(function (kat) {
         const tombol = document.createElement("button");
         tombol.type = "button";
         tombol.className = "chip" + (kat === filterAktif ? " aktif" : "");
 
         const labelKat = kat.charAt(0).toUpperCase() + kat.slice(1);
-        const total = hitungItemKategori(kat);
-        tombol.innerHTML = labelKat + ' <span class="angka-chip">(' + total + ")</span>";
+        tombol.innerHTML = labelKat + ' <span class="angka-chip">(' + hitungKategori(kat) + ")</span>";
 
         tombol.addEventListener("click", function () {
           filterAktif = kat;
@@ -261,51 +140,78 @@
 
     function gambarLayanan() {
       grid.innerHTML = "";
-      const daftarTampil = LAYANAN.filter(function (item) {
-        return filterAktif === "semua" || item.kategori === filterAktif;
+      const q = kataKunci.trim().toLowerCase();
+
+      const hasil = LAYANAN.filter(function (item) {
+        const cocokKat = filterAktif === "semua" || item.kategori === filterAktif;
+        const cocokCari =
+          !q ||
+          item.nama.toLowerCase().includes(q) ||
+          item.deskripsi.toLowerCase().includes(q);
+        return cocokKat && cocokCari;
       });
 
-      infoJumlah.textContent = "Tersedia " + daftarTampil.length + " dari " + LAYANAN.length + " layanan";
+      infoJumlah.textContent = "Menampilkan " + hasil.length + " dari " + LAYANAN.length + " layanan";
 
-      daftarTampil.forEach(function (item) {
-        const kartu = document.createElement("a");
-        kartu.href = "booking.html?layanan=" + item.id;
+      if (hasil.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state">' +
+            '<p style="font-weight:600; margin-bottom:4px;">Layanan tidak ketemu</p>' +
+            '<p style="font-size:0.88rem;">Coba ganti kata pencariannya atau pilih kategori Semua.</p>' +
+          "</div>";
+        return;
+      }
+
+      hasil.forEach(function (item) {
+        const badgeClass = item.kategori === "paket" ? "label-jenis paket" : "label-jenis";
+        const labelTeks = item.badge ? item.badge : item.kategori;
+
+        const kartu = document.createElement("article");
         kartu.className = "kartu-layanan muncul";
         kartu.innerHTML =
-          '<div class="foto">' +
-            '<img src="' + item.foto + '" alt="' + item.nama + '" loading="lazy">' +
-            '<span class="badge-kategori">' + item.kategori + "</span>" +
-            '<span class="harga">' + formatRupiah(item.harga) + "</span>" +
-          "</div>" +
-          '<div class="isi-layanan">' +
-            "<h3>" + item.nama + "</h3>" +
-            "<p>" + item.deskripsi + "</p>" +
-            '<div class="meta-layanan">' +
-              "<span>⏱ " + item.durasi + " menit</span>" +
-              '<span class="btn-pilih-layanan">Booking →</span>' +
+          '<a href="booking.html?layanan=' + item.id + '">' +
+            '<div class="foto">' +
+              '<img src="' + item.foto + '" alt="' + item.nama + '" loading="lazy">' +
+              '<span class="' + badgeClass + '">' + labelTeks + "</span>" +
+              '<span class="harga">' + formatRupiah(item.harga) + "</span>" +
             "</div>" +
-          "</div>";
+            '<div class="isi-layanan">' +
+              "<h3>" + item.nama + "</h3>" +
+              "<p>" + item.deskripsi + "</p>" +
+              '<div class="meta-layanan">' +
+                "<span>" + item.durasi + " menit</span>" +
+                '<span class="tombol-book">Booking</span>' +
+              "</div>" +
+            "</div>" +
+          "</a>";
         grid.appendChild(kartu);
       });
     }
 
+    inputCari.addEventListener("input", function () {
+      kataKunci = this.value;
+      gambarLayanan();
+    });
+
     gambarChips();
     gambarLayanan();
 
-    // ----- kartu stylist -----
-    const stylistGrid = document.getElementById("stylistGrid");
-    STYLIST.forEach(function (s) {
-      stylistGrid.innerHTML +=
-        '<div class="kartu-stylist reveal">' +
-          '<img src="' + s.foto + '" alt="' + s.nama + '" loading="lazy">' +
-          '<div class="bio">' +
-            "<h3>" + s.nama + "</h3>" +
-            '<span class="role">' + s.role + " · " + s.pengalaman + "</span>" +
-            "<p>Spesialis: " + s.spesialis + "</p>" +
-            '<div class="bintang">★ ' + s.rating.toFixed(1) + "</div>" +
-          "</div>" +
+    // Render daftar hairstylist
+    const hairstylistGrid = document.getElementById("hairstylistGrid");
+    HAIRSTYLIST.forEach(function (b) {
+      const kartu = document.createElement("article");
+      kartu.className = "kartu-hairstylist";
+      kartu.innerHTML =
+        '<img src="' + b.foto + '" alt="' + b.nama + '" loading="lazy">' +
+        '<div class="bio">' +
+          "<h3>" + b.nama + "</h3>" +
+          '<span class="role">' + b.role + " · " + b.pengalaman + "</span>" +
+          "<p>Spesialis: " + b.spesialis + "</p>" +
+          '<div class="rating-hairstylist">Rating ' + b.rating.toFixed(1) + " / 5.0</div>" +
+          '<a href="booking.html?hairstylist=' + b.id + '" class="btn btn-outline btn-kecil btn-penuh">Booking sama ' + b.panggilan + "</a>" +
         "</div>";
+      hairstylistGrid.appendChild(kartu);
     });
   </script>
 </body>
-</html>=
+</html>
