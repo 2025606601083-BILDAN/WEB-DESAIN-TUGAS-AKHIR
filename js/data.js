@@ -94,7 +94,7 @@ const HAIRSTYLIST = [
     pengalaman: "8 tahun",
     rating: 4.9,
     spesialis: "Fade & pompadour",
-    foto: "img/hairstylist-reza.jpg",
+    foto: "img/kang-cukur-reza.jpg",
   },
   {
     id: "kak-dava",
@@ -104,7 +104,7 @@ const HAIRSTYLIST = [
     pengalaman: "5 tahun",
     rating: 4.7,
     spesialis: "Undercut & beard trim",
-    foto: "img/hairstylist-dava.jpg",
+    foto: "img/kang-cukur-dava.jpg",
   },
   {
     id: "kak-sari",
@@ -114,7 +114,7 @@ const HAIRSTYLIST = [
     pengalaman: "6 tahun",
     rating: 4.8,
     spesialis: "Coloring & smoothing",
-    foto: "img/hairstylist-sari.jpg",
+    foto: "img/kang-cukur-sari.jpg",
   },
   {
     id: "kak-nadia",
@@ -124,7 +124,7 @@ const HAIRSTYLIST = [
     pengalaman: "4 tahun",
     rating: 4.8,
     spesialis: "Facial & hair spa",
-    foto: "img/hairstylist-nadia.jpg",
+    foto: "img/kang-cukur-nadia.jpg",
   },
 ];
 
