@@ -11,6 +11,8 @@
 </head>
 <body>
 
+  <!-- Halaman Konfirmasi: bukti booking (kode + detail) dan riwayat booking di perangkat ini, datanya dibaca dari localStorage -->
+  <!-- Navigasi atas (sama di semua halaman) -->
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="logo">Saksu<span>.</span></a>
@@ -29,9 +31,11 @@
     </div>
   </nav>
 
+  <!-- Isi utama halaman -->
   <main>
     <section>
       <div class="container konfirmasi-wrap">
+        <!-- Tampilan kalau belum ada booking sama sekali -->
         <div id="kosong" style="display:none; text-align:center; padding:44px 0;">
           <h2 style="margin-bottom:10px;">Belum ada data booking</h2>
           <p style="color:var(--abu); max-width:430px; margin:0 auto 24px;">
@@ -40,6 +44,7 @@
           <a href="booking.html" class="btn btn-utama">Ke Halaman Booking</a>
         </div>
 
+        <!-- Kartu bukti booking + riwayat, muncul kalau sudah ada data booking -->
         <div id="isiKonfirmasi" style="display:none;">
           <article class="kartu-konfirmasi">
             <div class="konfirmasi-head">
@@ -65,16 +70,17 @@
               </div>
 
               <div class="aksi-konfirmasi">
-                <button type="button" class="btn btn-outline btn-kecil" id="btnSalin">Salin Kode</button>
-                <button type="button" class="btn btn-utama btn-kecil" id="btnCetak">Cetak / Simpan PDF</button>
-                <button type="button" class="btn btn-bahaya btn-kecil" id="btnHapus">Batalkan</button>
+                <button type="button" class="btn btn-outline btn-kecil" id="btnSalin" aria-label="Salin kode booking">Salin Kode</button>
+                <button type="button" class="btn btn-utama btn-kecil" id="btnCetak" aria-label="Cetak atau simpan sebagai PDF">Cetak / Simpan PDF</button>
+                <button type="button" class="btn btn-bahaya btn-kecil" id="btnHapus" aria-label="Batalkan booking ini">Batalkan</button>
               </div>
             </div>
           </article>
 
+          <!-- Riwayat booking yang pernah dibuat di perangkat ini -->
           <div class="riwayat-wrap">
             <h3>Riwayat booking di perangkat ini</h3>
-            <p style="font-size:0.84rem; color:var(--abu);">Klik salah satu riwayat di bawah kalau mau lihat lagi detail kodenya.</p>
+            <p style="font-size:0.84rem; color:var(--abu);">Klik salah satu riwayat di bawah kalau mau lihat lagi detail kodenya. Kartu yang sedang ditampilkan ditandai.</p>
             <div id="riwayatList" class="riwayat-list"></div>
           </div>
         </div>
@@ -82,6 +88,7 @@
     </section>
   </main>
 
+  <!-- Kaki halaman -->
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -115,11 +122,13 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <!-- Script halaman ini: ambil booking terakhir dari localStorage, isi kartu konfirmasi, lalu tampilkan riwayat -->
   <script>
     const kosong = document.getElementById("kosong");
     const isi = document.getElementById("isiKonfirmasi");
     let bookingAktif = JSON.parse(localStorage.getItem("saksuBookingTerakhir") || "null");
 
+    // Fungsi utama: isi kartu konfirmasi dari data booking (atau tampilkan pesan kosong kalau belum ada)
     function tampilkanDetail(data) {
       if (!data) {
         kosong.style.display = "block";
@@ -154,6 +163,7 @@
       renderRiwayat();
     }
 
+    // Daftar riwayat booking yang tersimpan di browser, yang terbaru di atas
     function renderRiwayat() {
       const riwayat = JSON.parse(localStorage.getItem("saksuRiwayat") || "[]");
       const list = document.getElementById("riwayatList");
@@ -186,6 +196,7 @@
       });
     }
 
+    // Tombol-tombol di bawah kartu: salin kode, cetak, dan batalkan booking
     document.getElementById("btnSalin").addEventListener("click", function () {
       if (!bookingAktif) return;
       if (navigator.clipboard) {
