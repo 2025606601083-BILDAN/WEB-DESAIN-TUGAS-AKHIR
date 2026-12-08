@@ -9,6 +9,12 @@ Repositori ini berisi source code website booking salon **SAKSU** untuk tugas pr
 4. Indah Zahrotul Aini
 5. Affan Cahya Sadio
 
+## Teknologi
+- HTML5 + **Bootstrap 5.3** (CDN) untuk grid dan komponen.
+- CSS custom di `css/style.css` — palet hijau tua `#1e3d2b`, krem `#f7f2e7`, emas `#c9a227`.
+- Font Sora (judul) dan Inter (isi) dari Google Fonts.
+- JavaScript + `localStorage` untuk data dummy dan riwayat booking.
+
 ## Isi Halaman
 - `index.html` : Halaman beranda, ringkasan layanan populer, dan alur booking.
 - `layanan.html` : Daftar layanan lengkap dengan filter kategori, kolom pencarian, dan profil tim Hairstylist.

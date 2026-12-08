@@ -7,13 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- Halaman Layanan & Hairstylist: daftar layanan + profil hairstylist, kartunya dibuat otomatis dari js/data.js -->
   <!-- Navigasi atas (sama di semua halaman) -->
-  <nav class="navbar">
+  <nav class="nav-atas">
     <div class="container nav-inner">
       <a href="index.html" class="logo">Saksu<span>.</span></a>
       <ul class="nav-menu" id="navMenu">
@@ -33,13 +34,13 @@
 
   <!-- Isi utama halaman -->
   <main>
-    <!-- Bagian 1: daftar layanan + filter dan pencarian -->
     <section>
       <div class="container">
+        <!-- Bagian 1: daftar layanan + filter dan pencarian -->
         <div class="section-head">
           <span class="label">Daftar Layanan</span>
           <h2>Pilih layanan yang kamu butuhin</h2>
-          <p>Semua harga sudah bersih tanpa tambahan biaya di kasir. Klik salah satu layanan untuk langsung lanjut ke halaman booking. Kalau masih bingung, lihat dulu profil Hairstylist di bawah sebelum memilih.</p>
+          <p>Semua harga sudah bersih tanpa tambahan biaya di kasir. Klik salah satu layanan untuk langsung lanjut ke halaman booking.</p>
         </div>
 
         <div class="area-filter">
@@ -50,19 +51,19 @@
         </div>
 
         <span class="info-jumlah" id="infoJumlah"></span>
-        <div class="grid-3" id="layananGrid"></div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="layananGrid"></div>
       </div>
     </section>
 
-    <!-- Bagian 2: kenalan sama hairstylist, datanya juga dari data.js -->
     <section class="section-alt">
+      <!-- Bagian 2: kenalan sama hairstylist, datanya juga dari data.js -->
       <div class="container">
         <div class="section-head">
           <span class="label">Tim Hairstylist</span>
           <h2>Kenalan sama Hairstylist kami dulu</h2>
           <p>Rating di bawah diambil dari penilaian pelanggan setelah potong. Kamu bisa langsung booking dengan Hairstylist pilihanmu.</p>
         </div>
-        <div class="grid-4" id="hairstylistGrid"></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="hairstylistGrid"></div>
       </div>
     </section>
   </main>
@@ -99,9 +100,10 @@
     </div>
   </footer>
 
+  <!-- Script halaman ini: filter kategori, pencarian, dan gambar kartu layanan + hairstylist -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
-  <!-- Script halaman ini: filter kategori, pencarian, dan gambar kartu layanan + hairstylist -->
   <script>
     const grid = document.getElementById("layananGrid");
     const chipsWrap = document.getElementById("filterChips");
@@ -145,7 +147,6 @@
       });
     }
 
-    // Fungsi utama: saring layanan sesuai kategori + kata kunci, lalu gambar kartunya
     function gambarLayanan() {
       grid.innerHTML = "";
       const q = kataKunci.trim().toLowerCase();
@@ -174,6 +175,8 @@
         const badgeClass = item.kategori === "paket" ? "label-jenis paket" : "label-jenis";
         const labelTeks = item.badge ? item.badge : item.kategori;
 
+        const col = document.createElement("div");
+        col.className = "col";
         const kartu = document.createElement("article");
         kartu.className = "kartu-layanan muncul";
         kartu.innerHTML =
@@ -192,7 +195,8 @@
               "</div>" +
             "</div>" +
           "</a>";
-        grid.appendChild(kartu);
+        col.appendChild(kartu);
+        grid.appendChild(col);
       });
     }
 
@@ -204,9 +208,11 @@
     gambarChips();
     gambarLayanan();
 
-    // Bagian bawah halaman: nampilin kartu hairstylist satu per satu dari data.js
+    // Render daftar hairstylist
     const hairstylistGrid = document.getElementById("hairstylistGrid");
     HAIRSTYLIST.forEach(function (b) {
+      const col = document.createElement("div");
+      col.className = "col";
       const kartu = document.createElement("article");
       kartu.className = "kartu-hairstylist";
       kartu.innerHTML =
@@ -218,7 +224,8 @@
           '<div class="rating-hairstylist">Rating ' + b.rating.toFixed(1) + " / 5.0</div>" +
           '<a href="booking.html?hairstylist=' + b.id + '" class="btn btn-outline btn-kecil btn-penuh">Booking sama ' + b.panggilan + "</a>" +
         "</div>";
-      hairstylistGrid.appendChild(kartu);
+      col.appendChild(kartu);
+      hairstylistGrid.appendChild(col);
     });
   </script>
 </body>

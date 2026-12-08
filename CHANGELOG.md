@@ -2,6 +2,13 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [4.0.0] — 8 Desember 2026
+
+- Redesain UI penuh dengan **Bootstrap 5.3** (CDN) — grid, layout, dan komponen.
+- Palet baru: hijau tua `#1e3d2b`, krem `#f7f2e7`, emas `#c9a227` (menggantikan kuning `#f5b942`).
+- Struktur halaman dirombak: hero hijau gelap dengan bingkai emas, fitur jadi baris horizontal, booking jadi 2 kolom dengan ringkasan menempel.
+- Logika booking tidak berubah (`js/data.js`, `js/main.js`, `js/booking.js` tetap sama).
+
 ## [3.2.0] — 7 Desember 2026
 
 - `layanan.html` diperbarui oleh Adnan (komentar penjelas dan `aria-label` di kolom pencarian).
