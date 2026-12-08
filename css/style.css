@@ -1,9 +1,9 @@
-/* SAKSU v6 — konsep "Koran Salon": web seperti koran/majalah salon.
-   Masthead besar ala nameplate koran, layanan sebagai iklan baris,
-   hairstylist sebagai kolumnis dengan byline, booking sebagai kupon
-   yang digunting dari koran, konfirmasi sebagai kliping koran.
+/* SAKSU v6 — konsep "Koran Salon": nuansa koran hidup lewat tipografi
+   dan layout saja (masthead, garis tanggal/edisi, byline, daftar harga).
+   Tanpa properti hiasan tematik: tanpa bingkai putus-putus, tanpa cap
+   bundar, tanpa huruf awal raksasa, tanpa elemen miring.
    Palet: kertas #f4f1ea, tinta #1a1a1a, merah barber #b3392e.
-   Sudut tajam (radius 0) di mana-mana; yang boleh bulat hanya cap/stempel.
+   Sudut tajam (radius 0) di mana-mana.
    Bootstrap 5.3.3 via CDN dipakai untuk grid, tabel, dan form. */
 
 :root {
@@ -226,7 +226,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .kotak-cari input:focus { outline: none; border-color: var(--merah); box-shadow: none; }
 .info-jumlah { display: block; color: var(--abu); font-size: 0.88rem; margin: 10px 0 18px; }
 .empty-state {
-  background: var(--kertas-putih); border: 1.5px dashed var(--tinta);
+  background: var(--kertas-putih); border: 1.5px solid var(--tinta);
   border-radius: 0; padding: 32px; text-align: center;
 }
 
@@ -247,17 +247,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .kolumnis .rating { font-size: 0.88rem; font-weight: 700; color: var(--merah); margin-top: 4px; }
 .kolumnis .aksi { margin-top: 10px; }
 
-/* ---------- Booking: kupon koran ---------- */
-.kupon {
-  background: var(--kertas-putih);
-  border: 2px dashed var(--tinta);
-  padding: 26px 24px 22px;
-  position: relative;
-}
-.gunting {
-  text-align: center; font-size: 0.78rem; letter-spacing: 0.2em;
-  color: var(--abu); text-transform: uppercase; margin: -8px 0 18px;
-}
+/* ---------- Booking: form polos ---------- */
 .stepper { display: flex; gap: 0; margin-bottom: 26px; border: 1.5px solid var(--tinta); background: var(--kertas); }
 .step {
   flex: 1; display: flex; align-items: center; gap: 10px;
@@ -290,17 +280,12 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .ringkasan-item {
   display: flex; justify-content: space-between; gap: 12px;
   font-size: 0.92rem; padding: 7px 0;
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .ringkasan-item .nilai { font-weight: 600; text-align: right; }
 .ringkasan-item.total { border-bottom: none; border-top: 2px solid var(--tinta); margin-top: 10px; padding-top: 12px; font-size: 1rem; }
 .ringkasan-item.total .nilai { font-family: var(--font-judul); color: var(--merah); }
 .info-bayar { border: 1.5px solid var(--tinta); padding: 12px; font-size: 0.86rem; margin-top: 16px; background: var(--kertas); }
-
-/* Struk: ringkasan & bukti booking tampil seperti kliping koran */
-.struk { border: 2px dashed var(--tinta); }
-.struk .mono { font-family: var(--font-mono); }
-.struk-kaki { text-align: center; font-size: 0.8rem; color: var(--abu); margin-top: 14px; font-family: var(--font-mono); }
 
 .promo-banner {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
@@ -382,18 +367,10 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
   background: transparent; border: none; cursor: pointer; color: var(--abu);
 }
 .btn-tutup svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
-/* Cap bundar: satu-satunya elemen yang boleh bulat */
-.ceklis {
-  width: 62px; height: 62px; border-radius: 50%;
-  border: 2px solid var(--merah); color: var(--merah);
-  margin: 0 auto 16px;
-  display: flex; align-items: center; justify-content: center;
-}
-.ceklis svg { width: 30px; height: 30px; stroke: var(--merah); stroke-width: 2.5; fill: none; }
 .modal-kode {
   font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800;
   color: var(--merah); background: var(--kertas);
-  border: 1.5px dashed var(--merah); border-radius: 0;
+  border: 1.5px solid var(--merah); border-radius: 0;
   padding: 12px; margin: 18px 0;
 }
 #wrapperToast {
@@ -410,7 +387,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .toast.hijau { background: var(--hijau); }
 .toast.merah { background: var(--merah); }
 
-/* ---------- Konfirmasi: kliping koran ---------- */
+/* ---------- Konfirmasi: bukti booking ---------- */
 .konfirmasi-wrap { max-width: 760px; }
 .kartu-konfirmasi {
   background: var(--kertas-putih); border: 2px solid var(--tinta);
@@ -422,7 +399,6 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
   border-bottom: 2px solid var(--tinta);
 }
 .konfirmasi-head h1 { color: var(--tinta); }
-.konfirmasi-head .ceklis { margin-bottom: 12px; }
 .kode-booking {
   font-family: var(--font-mono); font-size: 1.6rem; font-weight: 800;
   color: var(--merah); letter-spacing: 0.06em; margin-top: 12px;
@@ -430,7 +406,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .detail-konfirmasi { padding: 24px; }
 .baris-detail {
   display: flex; justify-content: space-between; gap: 16px;
-  padding: 10px 0; border-bottom: 1px dashed var(--border);
+  padding: 10px 0; border-bottom: 1px solid var(--border);
   font-size: 0.94rem;
 }
 .baris-detail span:first-child { color: var(--abu); }
@@ -451,11 +427,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .riwayat-item:hover { background: var(--kertas); }
 .riwayat-item.aktif-kartu { box-shadow: inset 4px 0 0 var(--merah); }
 
-/* ---------- Tentang: tajuk & profil redaksi ---------- */
-.tajuk-pertama::first-letter {
-  font-family: var(--font-judul); font-weight: 800; font-size: 3.1rem;
-  float: left; line-height: 0.85; padding: 4px 10px 0 0; color: var(--merah);
-}
+/* ---------- Tentang: cerita & profil ---------- */
 .foto-arsip { margin: 0; }
 .foto-arsip img {
   width: 100%; height: 300px; object-fit: cover; display: block;
@@ -480,7 +452,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
 .fakta-baris .titik { flex: 1; border-bottom: 2px dotted #b9b09a; transform: translateY(-4px); }
 .fakta-baris .nilai-fakta { font-family: var(--font-judul); font-weight: 800; font-size: 1.25rem; color: var(--merah); white-space: nowrap; }
 .tabel-jam { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-.tabel-jam td { padding: 10px 4px; border-bottom: 1px dashed var(--border); }
+.tabel-jam td { padding: 10px 4px; border-bottom: 1px solid var(--border); }
 .tabel-jam td:last-child { text-align: right; font-weight: 600; }
 .status-libur { color: var(--merah); }
 

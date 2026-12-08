@@ -2,6 +2,13 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [6.4.0] — 8 Desember 2026
+
+- Penyederhanaan (masalah: user mengirim screenshot halaman booking dan bilang hiasan tematik itu tidak berguna — developer manusia asli tidak akan membuat tampilan seperti itu). Dihapus: kotak form kupon bergaris putus-putus di booking (`.kupon`) beserta tulisan "✂ — GUNTING DI SINI — ✂" (`.gunting`); form kini polos di atas latar kertas. Kicker "Kupon Booking" jadi "Reservasi".
+- Audit halaman lain, hiasan sejenis ikut dihapus: cap/stempel bundar merah (`.ceklis`) di modal sukses booking dan di halaman konfirmasi — kode booking tetap tampil besar polos; footer struk "- - - SAKSU SALON - - -" dan "- - - TERIMA KASIH - - -" (`.struk-kaki`) dihapus; huruf awal merah raksasa (drop cap `.tajuk-pertama::first-letter`) di tentang dihapus — paragraf pertama jadi paragraf biasa; semua border `dashed` di CSS diganti `solid` (ringkasan, detail konfirmasi, tabel jam, kotak empty-state, kode booking modal); aturan `.struk` dihapus. Kicker konfirmasi "Kliping Koran" jadi "Bukti Reservasi".
+- Tetap dipertahankan (bukan hiasan, tapi fungsi/tipografi): masthead + garis tanggal/edisi, byline kolumnis, daftar harga garis titik-titik, stepper booking, panel ringkasan (kini border solid biasa). Konten dan logika JS tidak berubah; semua hook tetap.
+- Perbaikan overflow (temuan saat verifikasi, sudah ada sejak v6.3): dua baris `.row g-5` di tentang memakai gutter 48px sementara padding container cuma 12px, sehingga halaman meluber 12px ke kanan di HP — diganti `g-4`.
+
 ## [6.3.0] — 8 Desember 2026
 
 - Perombakan beranda lagi (masalah: v6.2 masih menumpuk blok — ticker, strip hitam, pull-quote, strip geser, sticky bar; selang-seling penempatan itu sendiri juga pola AI). Konsep blok/section dihapus total dari beranda: halaman kini SATU komposisi mengalir, bukan tumpukan blok — variasi datang dari jenis konten dan kontras kepadatan, bukan dari variasi penempatan.
