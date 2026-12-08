@@ -2,6 +2,13 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [7.0.0] — 9 Desember 2026
+
+- Ganti konsep total: web salon biasa, hapus konsep Koran. Alasan: konsep Koran sudah direvisi 6 kali dan tetap terbaca seperti buatan AI; user minta dibuat ulang total menjadi web sederhana seperti buatan developer manusia biasa.
+- Dihapus: masthead + garis tanggal/edisi, daftar isi koran, byline kolumnis, iklan baris, kupon, "GUNTING DI SINI", cap/stempel, struk, kliping, drop cap, garis titik-titik pada daftar harga, foto miring, ticker, strip, pull-quote, dan semua aturan CSS terkait. Hook #tanggalKoran ikut dihapus (garis tanggal tidak ada lagi).
+- Yang baru: latar putih `#ffffff`, teks `#1a1a1a`, abu `#6b6b6b`, merah `#b3392e` hanya untuk harga dan tautan aktif; header polos (logo teks SAKSU + nav + tombol Booking hitam); semua halaman satu kolom di HP dengan baris-baris sederhana dipisah garis bawah tipis; tombol utama hitam solid; radius 0 tetap; Bootstrap 5.3.3 tetap dipakai (grid, tabel, form); font Sora + Inter tetap; tanpa dark mode.
+- Konten dan logika JS tidak berubah (9 layanan, 4 hairstylist, harga, jam, alamat, semua teks; `js/data.js`, `js/main.js`, `js/booking.js` tetap sama). Semua hook JS tetap kecuali #tanggalKoran; komentar dan `aria-label` Adnan (layanan.html) dan Affan (konfirmasi.html) dipertahankan.
+
 ## [6.4.0] — 8 Desember 2026
 
 - Penyederhanaan (masalah: user mengirim screenshot halaman booking dan bilang hiasan tematik itu tidak berguna — developer manusia asli tidak akan membuat tampilan seperti itu). Dihapus: kotak form kupon bergaris putus-putus di booking (`.kupon`) beserta tulisan "✂ — GUNTING DI SINI — ✂" (`.gunting`); form kini polos di atas latar kertas. Kicker "Kupon Booking" jadi "Reservasi".

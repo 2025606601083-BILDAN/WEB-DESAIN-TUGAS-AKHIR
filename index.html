@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAKSU Salon (salon by kelompok satu) — Booking Online</title>
+  <title>SAKSU Salon — Booking Online</title>
   <meta name="description" content="Booking potong rambut, cukur jenggot, dan perawatan rambut di salon SAKSU, Pringsewu, Lampung.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,86 +13,80 @@
 </head>
 <body>
 
-  <!-- Masthead koran: nameplate + garis tanggal/edisi + daftar isi -->
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead-atas">
-        <span class="kota">Pringsewu, Lampung</span>
-        <span class="edisi">Edisi No. 06 &middot; Studi Kasus 6</span>
-        <div class="nav-aksi">
-          <a href="booking.html" class="btn btn-utama nav-cta">Booking</a>
-          <button type="button" id="btnHamburger" title="Menu"></button>
-        </div>
-      </div>
-      <div class="nameplate">
-        <a href="index.html"><h1>SAKSU<span class="titik-merah">.</span></h1></a>
-        <div class="tagline">Salon Kelompok Satu</div>
-      </div>
-      <div class="masthead-bawah">
-        <span><strong id="tanggalKoran">Memuat tanggal...</strong></span>
-        <span class="pemisah">&middot;</span>
-        <span>Jl. Veteran No. 60, Pringsewu</span>
-        <span class="pemisah">&middot;</span>
-        <span>Gratis dibaca</span>
-      </div>
-    </div>
-    <nav class="nav-atas">
-      <div class="container">
+  <!-- Header: logo teks + navigasi + tombol Booking -->
+  <header class="header-situs">
+    <div class="container bar-atas">
+      <a href="index.html" class="logo">SAKSU</a>
+      <nav>
         <ul class="nav-menu" id="navMenu">
           <li><a href="index.html">Beranda</a></li>
-          <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
           <li><a href="booking.html">Booking</a></li>
-          <li><a href="konfirmasi.html">Konfirmasi</a></li>
-          <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
         </ul>
+      </nav>
+      <div class="aksi-kanan">
+        <a href="booking.html" class="btn btn-utama btn-kecil">Booking</a>
+        <button type="button" id="btnHamburger" title="Menu" aria-label="Buka menu"></button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="halaman-depan">
-    <!-- Judul besar saja: headline-nya yang jadi hero -->
-    <div class="kolom-depan">
-      <h1 class="judul-depan reveal">Salonnya <em>Gen Milenial</em>,<br>Kualitas bukan murahan.</h1>
-    </div>
+  <main>
+    <div class="container lebar-isi">
+      <h1 class="judul-hero">Tampil Rapi,<br>Nggak Perlu Ngantre.</h1>
+      <p class="sub-hero">Potong rambut, cukur jenggot, dan perawatan di Pringsewu. Booking dulu dari HP, datang tinggal potong.</p>
 
-    <!-- Foto full-bleed + satu baris caption -->
-    <figure class="foto-depan reveal">
-      <img src="img/hero.jpg" alt="Suasana salon SAKSU">
-      <figcaption>Suasana salon SAKSU &mdash; Jl. Veteran No. 60, Pringsewu.</figcaption>
-    </figure>
+      <figure class="foto-hero">
+        <img src="img/hero.jpg" alt="Suasana salon SAKSU">
+        <figcaption>Suasana salon SAKSU &mdash; Jl. Veteran No. 60, Pringsewu.</figcaption>
+      </figure>
 
-    <div class="kolom-depan">
-      <!-- Jadwal sebagai satu kalimat mengalir (tanggal + chip jam diisi JS) -->
-      <p class="jam-buka reveal">Buka hari ini &mdash; <span id="papanTanggal">Memuat tanggal...</span> &middot; <span id="chipJamHariIni"></span> &middot; Senin libur.</p>
+      <!-- Jam buka hari ini: tanggal + chip jam diisi JS -->
+      <p class="info-buka">Buka hari ini &mdash; <span id="papanTanggal">Memuat tanggal...</span> &middot; <span id="chipJamHariIni"></span> &middot; Senin libur.</p>
 
-      <!-- Layanan populer: daftar harga ringkas (3 baris, diisi JS) -->
-      <ul class="daftar-harga daftar-depan" id="populerList"></ul>
+      <h2>Layanan yang paling sering dipesan</h2>
+      <ul class="daftar-harga" id="populerList"></ul>
       <p class="tautan-kecil"><a href="layanan.html">Lihat semua layanan &rarr;</a></p>
 
-      <!-- Tiga alasan sebagai satu paragraf prosa -->
-      <p class="alasan-prosa reveal">Jadwal jelas, langsung dilayani &middot; Bebas pilih hairstylist &middot; Bayar di tempat.</p>
+      <h2>Kenapa potong di SAKSU?</h2>
+      <div class="alasan-baris">
+        <strong>Jadwal jelas</strong>
+        <p>Booking dulu, datang langsung dilayani tanpa antre lama.</p>
+      </div>
+      <div class="alasan-baris">
+        <strong>Bebas pilih hairstylist</strong>
+        <p>Lihat dulu siapa yang cocok sama model yang kamu mau, baru booking.</p>
+      </div>
+      <div class="alasan-baris">
+        <strong>Bayar di tempat</strong>
+        <p>Tidak ada bayar di muka. Bayar di kasir setelah selesai dilayani.</p>
+      </div>
 
-      <!-- Satu tombol hitam besar full-width -->
-      <a href="booking.html" class="btn btn-utama btn-depan">Booking Sekarang &rarr;</a>
+      <a href="booking.html" class="btn btn-utama btn-penuh btn-depan">Booking Sekarang &rarr;</a>
     </div>
   </main>
 
-  <!-- Kolofon koran -->
+  <!-- Kaki halaman -->
   <footer>
     <div class="container">
-      <div class="kolofon">
-        <div class="nama-koran">SAKSU<span>.</span> &mdash; SALON KELOMPOK SATU</div>
-        <p>Diterbitkan oleh Kelompok 1 Kelas B &middot; Sistem dan Teknologi Informasi &middot; Universitas Muhammadiyah Pringsewu</p>
-        <p>Jl. Veteran No. 60, Pringsewu, Lampung 35373 &middot; WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
-        <div class="tautan">
-          <a href="index.html">Beranda</a>
-          <a href="layanan.html">Layanan</a>
-          <a href="booking.html">Booking</a>
-          <a href="konfirmasi.html">Konfirmasi</a>
-          <a href="tentang.html">Tentang</a>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <strong>SAKSU &mdash; Salon Kelompok Satu</strong>
+          <p style="margin-top:8px;">Jl. Veteran No. 60, Pringsewu, Lampung 35373<br>WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
         </div>
-        <div class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</div>
+        <div class="col-md-6">
+          <p>Jam buka: Selasa&ndash;Kamis 09.00&ndash;19.00, Jumat&ndash;Minggu 09.00&ndash;20.00, Senin libur.</p>
+          <nav class="tautan">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="booking.html">Booking</a>
+            <a href="konfirmasi.html">Konfirmasi</a>
+            <a href="tentang.html">Tentang</a>
+          </nav>
+        </div>
       </div>
+      <p class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</p>
     </div>
   </footer>
 
@@ -100,14 +94,7 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // Tanggal edisi koran hari ini
-    (function () {
-      var s = new Date();
-      document.getElementById("tanggalKoran").textContent =
-        NAMA_HARI[s.getDay()] + ", " + s.getDate() + " " + NAMA_BULAN[s.getMonth()] + " " + s.getFullYear();
-    })();
-
-    // Papan jadwal hari ini: jam buka diambil langsung dari data.js
+    // Jam buka hari ini: tanggal + chip jam diambil dari data.js
     (function () {
       const sekarang = new Date();
       const hari = sekarang.getDay();
@@ -128,7 +115,7 @@
       });
     })();
 
-    // Daftar harga populer (3 layanan)
+    // Layanan populer (3 layanan)
     const populerId = ["paket-komplit", "potong", "coloring"];
     const list = document.getElementById("populerList");
 
@@ -147,7 +134,6 @@
           '<span class="nama">' + namaHtml + "</span>" +
           '<span class="ket">' + l.durasi + " menit</span>" +
         "</span>" +
-        '<span class="titik"></span>' +
         '<span class="harga-daftar">' + formatRupiah(l.harga) + "</span>";
       li.appendChild(baris);
       list.appendChild(li);

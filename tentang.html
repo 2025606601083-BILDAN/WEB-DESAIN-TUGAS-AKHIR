@@ -12,134 +12,86 @@
 </head>
 <body>
 
-  <!-- Masthead koran: nameplate + garis tanggal/edisi + daftar isi -->
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead-atas">
-        <span class="kota">Pringsewu, Lampung</span>
-        <span class="edisi">Edisi No. 06 &middot; Studi Kasus 6</span>
-        <div class="nav-aksi">
-          <a href="booking.html" class="btn btn-utama nav-cta">Booking</a>
-          <button type="button" id="btnHamburger" title="Menu"></button>
-        </div>
-      </div>
-      <div class="nameplate">
-        <a href="index.html"><h1>SAKSU<span class="titik-merah">.</span></h1></a>
-        <div class="tagline">Salon Kelompok Satu</div>
-      </div>
-      <div class="masthead-bawah">
-        <span><strong id="tanggalKoran">Memuat tanggal...</strong></span>
-        <span class="pemisah">&middot;</span>
-        <span>Jl. Veteran No. 60, Pringsewu</span>
-        <span class="pemisah">&middot;</span>
-        <span>Gratis dibaca</span>
-      </div>
-    </div>
-    <nav class="nav-atas">
-      <div class="container">
+  <!-- Header: logo teks + navigasi + tombol Booking -->
+  <header class="header-situs">
+    <div class="container bar-atas">
+      <a href="index.html" class="logo">SAKSU</a>
+      <nav>
         <ul class="nav-menu" id="navMenu">
           <li><a href="index.html">Beranda</a></li>
-          <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
           <li><a href="booking.html">Booking</a></li>
-          <li><a href="konfirmasi.html">Konfirmasi</a></li>
-          <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
         </ul>
+      </nav>
+      <div class="aksi-kanan">
+        <a href="booking.html" class="btn btn-utama btn-kecil">Booking</a>
+        <button type="button" id="btnHamburger" title="Menu" aria-label="Buka menu"></button>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Tajuk: cerita salon -->
-    <section>
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Tajuk Rencana</span>
-          <h2>Salon yang berawal dari pantang menyerah</h2>
-        </div>
+    <div class="container lebar-isi">
+      <h1>Tentang SAKSU</h1>
+      <p>SAKSU awalnya buka di garasi rumah di Pringsewu tahun 2021. Waktu itu cuma dua teman kuliah patungan beli satu kursi cukur bekas sama alat seadanya. Yang datang awalnya teman-teman satu jurusan, lama-lama makin ramai sampai akhir pekan sering penuh.</p>
+      <p>Sekarang kami jalan bareng 4 Hairstylist tetap dan dua tempat khusus buat perawatan. Aturannya dari dulu tetap sama: <strong>jangan sampai pelanggan pulang tapi potongannya belum pas.</strong> Kalau masih ada yang kurang rapi, bilang saja langsung di tempat, dibenerin gratis.</p>
+      <p>Web booking ini dibikin supaya pelanggan nggak perlu buang waktu lama buat antre. Tinggal buat reservasi dari hp, datang tinggal potong.</p>
 
-        <div class="row g-4 align-items-start">
-          <div class="col-lg-7">
-            <p class="reveal">SAKSU awalnya buka di garasi rumah di Pringsewu tahun 2021. Waktu itu cuma dua teman kuliah patungan beli satu kursi cukur bekas sama alat seadanya. Yang datang awalnya teman-teman satu jurusan, lama-lama makin ramai sampai akhir pekan sering penuh.</p>
-            <div class="kolom-koran reveal">
-              <p>Sekarang kami jalan bareng 4 Hairstylist tetap dan dua tempat khusus buat perawatan. Aturannya dari dulu tetap sama: <strong>jangan sampai pelanggan pulang tapi potongannya belum pas.</strong> Kalau masih ada yang kurang rapi, bilang saja langsung di tempat, dibenerin gratis.</p>
-              <p>Web booking ini dibikin supaya pelanggan nggak perlu buang waktu lama buat antri. Tinggal buat reservasi dari hp, datang tinggal potong.</p>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <figure class="foto-arsip reveal">
-              <img src="img/interior.jpg" alt="Interior salon SAKSU Pringsewu">
-              <figcaption><strong>Foto arsip:</strong> Di dalam salon SAKSU &mdash; Jl. Veteran No. 60, Pringsewu.</figcaption>
-            </figure>
-          </div>
-        </div>
+      <figure class="foto-biasa">
+        <img src="img/interior.jpg" alt="Interior salon SAKSU Pringsewu">
+        <figcaption>Di dalam salon SAKSU &mdash; Jl. Veteran No. 60, Pringsewu.</figcaption>
+      </figure>
 
-        <!-- Kotak fakta, bukan kartu statistik -->
-        <div class="kotak-fakta reveal" style="margin-top:48px;">
-          <div class="fakta-kepala">Sekilas SAKSU dalam angka</div>
-          <div class="fakta-baris">
-            <span class="label">Lama buka dan melayani di Pringsewu</span>
-            <span class="titik"></span>
-            <span class="nilai-fakta">5 Tahun</span>
-          </div>
-          <div class="fakta-baris">
-            <span class="label">Pelanggan yang sudah potong di sini</span>
-            <span class="titik"></span>
-            <span class="nilai-fakta">12.000+</span>
-          </div>
-          <div class="fakta-baris">
-            <span class="label">Rata-rata penilaian pelanggan</span>
-            <span class="titik"></span>
-            <span class="nilai-fakta">4.8 / 5</span>
-          </div>
+      <h2>Sekilas SAKSU</h2>
+      <div class="fakta-baris">
+        <span>Lama buka dan melayani di Pringsewu</span>
+        <span class="nilai-fakta">5 Tahun</span>
+      </div>
+      <div class="fakta-baris">
+        <span>Pelanggan yang sudah potong di sini</span>
+        <span class="nilai-fakta">12.000+</span>
+      </div>
+      <div class="fakta-baris">
+        <span>Rata-rata penilaian pelanggan</span>
+        <span class="nilai-fakta">4.8 / 5</span>
+      </div>
+
+      <div class="row g-4" style="margin-top:24px;">
+        <div class="col-md-6">
+          <h2>Jam Operasional</h2>
+          <table class="table tabel-jam">
+            <tbody>
+              <tr><td>Senin</td><td class="status-libur">Libur</td></tr>
+              <tr><td>Selasa - Kamis</td><td>09.00 - 19.00 WIB</td></tr>
+              <tr><td>Jumat</td><td>09.00 - 20.00 WIB</td></tr>
+              <tr><td>Sabtu</td><td>09.00 - 20.00 WIB</td></tr>
+              <tr><td>Minggu</td><td>09.00 - 20.00 WIB</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.8rem; color:var(--abu); margin-top:14px;">
+            * Booking terakhir 1 jam sebelum tutup. Kalau tanggal merah, cek update jam buka di Instagram kami.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <h2>Kontak &amp; Lokasi</h2>
+          <table class="table tabel-jam">
+            <tbody>
+              <tr><td>Alamat</td><td>Jl. Veteran No. 60, Pringsewu, Lampung 35373</td></tr>
+              <tr><td>WhatsApp</td><td>0812-3456-7890</td></tr>
+              <tr><td>Instagram</td><td>@saksu.salon</td></tr>
+              <tr><td>Email</td><td>hello@saksu.id</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.8rem; color:var(--abu); margin-top:14px;">
+            * Parkiran motor dan mobil tersedia di depan toko.
+          </p>
         </div>
       </div>
-    </section>
 
-    <!-- Jam buka & kontak sebagai tabel koran -->
-    <section class="section-alt">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-md-6 reveal">
-            <h2 style="font-size:1.35rem; margin-bottom:16px;">Jam Operasional</h2>
-            <table class="table tabel-jam">
-              <tbody>
-                <tr><td>Senin</td><td class="status-libur">Libur</td></tr>
-                <tr><td>Selasa - Kamis</td><td>09.00 - 19.00 WIB</td></tr>
-                <tr><td>Jumat</td><td>09.00 - 20.00 WIB</td></tr>
-                <tr><td>Sabtu</td><td>09.00 - 20.00 WIB</td></tr>
-                <tr><td>Minggu</td><td>09.00 - 20.00 WIB</td></tr>
-              </tbody>
-            </table>
-            <p style="font-size:0.8rem; color:var(--abu); margin-top:14px;">
-              * Booking terakhir 1 jam sebelum tutup. Kalau tanggal merah, cek update jam buka di Instagram kami.
-            </p>
-          </div>
-          <div class="col-md-6 reveal">
-            <h2 style="font-size:1.35rem; margin-bottom:16px;">Kontak &amp; Lokasi</h2>
-            <table class="table tabel-jam">
-              <tbody>
-                <tr><td>Alamat</td><td>Jl. Veteran No. 60, Pringsewu, Lampung 35373</td></tr>
-                <tr><td>WhatsApp</td><td>0812-3456-7890</td></tr>
-                <tr><td>Instagram</td><td>@saksu.salon</td></tr>
-                <tr><td>Email</td><td>hello@saksu.id</td></tr>
-              </tbody>
-            </table>
-            <p style="font-size:0.8rem; color:var(--abu); margin-top:14px;">
-              * Parkiran motor dan mobil tersedia di depan toko.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Surat pembaca -->
-    <section>
-      <div class="container" style="max-width:640px;">
-        <div class="section-head">
-          <span class="kicker">Surat Pembaca</span>
-          <h2>Kirim pesan ke kami</h2>
-          <p>Pertanyaan, masukan, atau keluhan — tulis di bawah ini, nanti dibalas redaksi.</p>
-        </div>
+      <div style="max-width:640px; margin-top:32px;">
+        <h2>Kirim pesan ke kami</h2>
+        <p>Pertanyaan, masukan, atau keluhan — tulis di bawah ini, nanti kami balas lewat email.</p>
         <form id="formKontak" class="panel" novalidate>
           <div class="row">
             <div class="col-md-6">
@@ -163,25 +115,29 @@
           <p style="font-size:0.84rem; margin-top:12px; text-align:center;" id="kInfo"></p>
         </form>
       </div>
-    </section>
+    </div>
   </main>
 
-  <!-- Kolofon koran -->
+  <!-- Kaki halaman -->
   <footer>
     <div class="container">
-      <div class="kolofon">
-        <div class="nama-koran">SAKSU<span>.</span> &mdash; SALON KELOMPOK SATU</div>
-        <p>Diterbitkan oleh Kelompok 1 Kelas B &middot; Sistem dan Teknologi Informasi &middot; Universitas Muhammadiyah Pringsewu</p>
-        <p>Jl. Veteran No. 60, Pringsewu, Lampung 35373 &middot; WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
-        <div class="tautan">
-          <a href="index.html">Beranda</a>
-          <a href="layanan.html">Layanan</a>
-          <a href="booking.html">Booking</a>
-          <a href="konfirmasi.html">Konfirmasi</a>
-          <a href="tentang.html">Tentang</a>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <strong>SAKSU &mdash; Salon Kelompok Satu</strong>
+          <p style="margin-top:8px;">Jl. Veteran No. 60, Pringsewu, Lampung 35373<br>WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
         </div>
-        <div class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</div>
+        <div class="col-md-6">
+          <p>Jam buka: Selasa&ndash;Kamis 09.00&ndash;19.00, Jumat&ndash;Minggu 09.00&ndash;20.00, Senin libur.</p>
+          <nav class="tautan">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="booking.html">Booking</a>
+            <a href="konfirmasi.html">Konfirmasi</a>
+            <a href="tentang.html">Tentang</a>
+          </nav>
+        </div>
       </div>
+      <p class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</p>
     </div>
   </footer>
 
@@ -189,13 +145,6 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // Tanggal edisi koran hari ini
-    (function () {
-      var s = new Date();
-      document.getElementById("tanggalKoran").textContent =
-        NAMA_HARI[s.getDay()] + ", " + s.getDate() + " " + NAMA_BULAN[s.getMonth()] + " " + s.getFullYear();
-    })();
-
     document.getElementById("formKontak").addEventListener("submit", function (e) {
       e.preventDefault();
       const nama = document.getElementById("kNama").value.trim();

@@ -12,169 +12,151 @@
 </head>
 <body>
 
-  <!-- Masthead koran: nameplate + garis tanggal/edisi + daftar isi -->
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead-atas">
-        <span class="kota">Pringsewu, Lampung</span>
-        <span class="edisi">Edisi No. 06 &middot; Studi Kasus 6</span>
-        <div class="nav-aksi">
-          <a href="booking.html" class="btn btn-utama nav-cta">Booking</a>
-          <button type="button" id="btnHamburger" title="Menu"></button>
-        </div>
-      </div>
-      <div class="nameplate">
-        <a href="index.html"><h1>SAKSU<span class="titik-merah">.</span></h1></a>
-        <div class="tagline">Salon Kelompok Satu</div>
-      </div>
-      <div class="masthead-bawah">
-        <span><strong id="tanggalKoran">Memuat tanggal...</strong></span>
-        <span class="pemisah">&middot;</span>
-        <span>Jl. Veteran No. 60, Pringsewu</span>
-        <span class="pemisah">&middot;</span>
-        <span>Gratis dibaca</span>
-      </div>
-    </div>
-    <nav class="nav-atas">
-      <div class="container">
+  <!-- Header: logo teks + navigasi + tombol Booking -->
+  <header class="header-situs">
+    <div class="container bar-atas">
+      <a href="index.html" class="logo">SAKSU</a>
+      <nav>
         <ul class="nav-menu" id="navMenu">
           <li><a href="index.html">Beranda</a></li>
-          <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
           <li><a href="booking.html">Booking</a></li>
-          <li><a href="konfirmasi.html">Konfirmasi</a></li>
-          <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
         </ul>
+      </nav>
+      <div class="aksi-kanan">
+        <a href="booking.html" class="btn btn-utama btn-kecil">Booking</a>
+        <button type="button" id="btnHamburger" title="Menu" aria-label="Buka menu"></button>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main>
-    <section>
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Reservasi</span>
-          <h2>Booking Layanan</h2>
-          <p>Ikuti 3 langkah di bawah ini cuy. Jam yang tercoret artinya sudah dibooking orang lain.</p>
-        </div>
+    <div class="container">
+      <h1>Booking Layanan</h1>
+      <p>Ikuti 3 langkah di bawah ini cuy. Jam yang tercoret artinya sudah dibooking orang lain.</p>
 
-        <!-- Penanda langkah: strip bernomor, bukan kartu -->
-        <div class="stepper" id="stepper">
-          <button type="button" class="step aktif" data-step="1"><span class="no">1</span> Pilih Layanan</button>
-          <button type="button" class="step" data-step="2"><span class="no">2</span> Hairstylist &amp; Jam</button>
-          <button type="button" class="step" data-step="3"><span class="no">3</span> Data Diri</button>
-        </div>
+      <!-- Penanda langkah -->
+      <div class="stepper" id="stepper">
+        <button type="button" class="step aktif" data-step="1"><span class="no">1</span> Pilih Layanan</button>
+        <button type="button" class="step" data-step="2"><span class="no">2</span> Hairstylist &amp; Jam</button>
+        <button type="button" class="step" data-step="3"><span class="no">3</span> Data Diri</button>
+      </div>
 
-        <div class="row g-4 align-items-start">
-          <div class="col-lg-8">
-              <!-- Step 1 -->
-              <div class="step-isi" id="step1">
-                <div class="promo-banner">
-                  <div>
-                    <span class="promo-badge">Paket Hemat</span>
-                    <h4>Paket Komplit Potong &amp; Perawatan</h4>
-                    <p>Potong rambut, cuci plus blow, dan hair spa jadi Rp 105.000 (hemat Rp 25.000).</p>
-                  </div>
-                  <button type="button" class="btn btn-utama btn-kecil" id="btnPilihPromo">Pilih Paket Ini</button>
-                </div>
-
-                <h3 style="margin-bottom:16px;">1. Pilih Layanan</h3>
-                <div id="pilihLayanan" class="daftar-pilihan-layanan"></div>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+          <!-- Step 1 -->
+          <div class="step-isi" id="step1">
+            <div class="promo-banner">
+              <div>
+                <span class="promo-badge">Paket Hemat</span>
+                <h4>Paket Komplit Potong &amp; Perawatan</h4>
+                <p>Potong rambut, cuci plus blow, dan hair spa jadi Rp 105.000 (hemat Rp 25.000).</p>
               </div>
+              <button type="button" class="btn btn-utama btn-kecil" id="btnPilihPromo">Pilih Paket Ini</button>
+            </div>
 
-              <!-- Step 2 -->
-              <div class="step-isi" id="step2" style="display:none;">
-                <h3 style="margin-bottom:16px;">2. Pilih Hairstylist</h3>
-                <div id="pilihHairstylist" class="grid-pilih-hairstylist"></div>
-
-                <h3 style="margin-bottom:12px;">3. Pilih Tanggal &amp; Jam</h3>
-                <div class="form-group" style="max-width:300px;">
-                  <label for="tglBooking">Tanggal Datang</label>
-                  <input type="date" id="tglBooking" class="form-control">
-                  <small id="infoHari"></small>
-                </div>
-
-                <div id="slotWrap">
-                  <p style="color:var(--abu); font-size:0.9rem;">Pilih tanggal dulu untuk lihat jam yang kosong.</p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="step-isi" id="step3" style="display:none;">
-                <h3 style="margin-bottom:16px;">4. Isi Data Kontak</h3>
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="nama">Nama Lengkap *</label>
-                      <input type="text" id="nama" class="form-control" placeholder="Contoh: Bima Saputra">
-                      <div class="error-msg" id="errNama">Nama wajib diisi, minimal 3 huruf.</div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="telp">Nomor WhatsApp *</label>
-                      <input type="tel" id="telp" class="form-control" placeholder="Contoh: 081234567890">
-                      <div class="error-msg" id="errTelp">Nomor WA belum benar (diawali 08, 10-13 angka).</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="catatan">Catatan buat Hairstylist (Opsional aja)</label>
-                  <textarea id="catatan" rows="3" class="form-control" placeholder="Contoh: Sampingnya dibikin tipis rapi, atasnya jangan dipotong terlalu pendek"></textarea>
-                </div>
-                <div class="form-group">
-                  <label class="checkbox-label">
-                    <input type="checkbox" id="setuju">
-                    <span>Usahakan datang maksimal 10 menit dari jam booking. Kalau lewat dari itu, slotnya boleh dialihkan ke antrean berikutnya. *</span>
-                  </label>
-                  <div class="error-msg" id="errSetuju">Centang persetujuan kedatangan dulu ya.</div>
-                </div>
-                <button type="button" class="btn btn-utama btn-penuh" id="btnSubmit" style="padding:14px;">Kunci Jadwal &amp; Buat Kode Booking</button>
-              </div>
-
-              <div class="nav-step">
-                <button type="button" class="btn btn-outline" id="btnPrev" disabled>Kembali</button>
-                <button type="button" class="btn btn-utama" id="btnNext">Lanjut ke Hairstylist &amp; Jadwal</button>
-              </div>
+            <h3 style="margin-bottom:16px;">1. Pilih Layanan</h3>
+            <div id="pilihLayanan" class="daftar-pilihan-layanan"></div>
           </div>
 
-          <div class="col-lg-4">
-            <aside class="panel panel-ringkasan" id="ringkasanPanel">
-              <h3>Ringkasan Pesanan</h3>
-              <div id="isiRingkasan">
-                <p style="color:var(--abu); font-size:0.9rem;">Belum ada layanan yang dipilih. Mulai dari langkah 1 dulu.</p>
-              </div>
+          <!-- Step 2 -->
+          <div class="step-isi" id="step2" style="display:none;">
+            <h3 style="margin-bottom:16px;">2. Pilih Hairstylist</h3>
+            <div id="pilihHairstylist" class="grid-pilih-hairstylist"></div>
 
-              <div class="ringkasan-item total">
-                <span>Total Estimasi</span>
-                <span class="nilai" id="totalHarga">Rp 0</span>
-              </div>
+            <h3 style="margin-bottom:12px;">3. Pilih Tanggal &amp; Jam</h3>
+            <div class="form-group" style="max-width:300px;">
+              <label for="tglBooking">Tanggal Datang</label>
+              <input type="date" id="tglBooking" class="form-control">
+              <small id="infoHari"></small>
+            </div>
 
-              <div class="info-bayar">
-                <strong>Catatan:</strong> Pembayaran langsung di kasir setelah selesai dilayani (tunai, QRIS, atau transfer).
-              </div>
-            </aside>
+            <div id="slotWrap">
+              <p style="color:var(--abu); font-size:0.9rem;">Pilih tanggal dulu untuk lihat jam yang kosong.</p>
+            </div>
           </div>
+
+          <!-- Step 3 -->
+          <div class="step-isi" id="step3" style="display:none;">
+            <h3 style="margin-bottom:16px;">4. Isi Data Kontak</h3>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="nama">Nama Lengkap *</label>
+                  <input type="text" id="nama" class="form-control" placeholder="Contoh: Bima Saputra">
+                  <div class="error-msg" id="errNama">Nama wajib diisi, minimal 3 huruf.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="telp">Nomor WhatsApp *</label>
+                  <input type="tel" id="telp" class="form-control" placeholder="Contoh: 081234567890">
+                  <div class="error-msg" id="errTelp">Nomor WA belum benar (diawali 08, 10-13 angka).</div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="catatan">Catatan buat Hairstylist (Opsional aja)</label>
+              <textarea id="catatan" rows="3" class="form-control" placeholder="Contoh: Sampingnya dibikin tipis rapi, atasnya jangan dipotong terlalu pendek"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="setuju">
+                <span>Usahakan datang maksimal 10 menit dari jam booking. Kalau lewat dari itu, slotnya boleh dialihkan ke antrean berikutnya. *</span>
+              </label>
+              <div class="error-msg" id="errSetuju">Centang persetujuan kedatangan dulu ya.</div>
+            </div>
+            <button type="button" class="btn btn-utama btn-penuh" id="btnSubmit" style="padding:14px;">Kunci Jadwal &amp; Buat Kode Booking</button>
+          </div>
+
+          <div class="nav-step">
+            <button type="button" class="btn btn-outline" id="btnPrev" disabled>Kembali</button>
+            <button type="button" class="btn btn-utama" id="btnNext">Lanjut ke Hairstylist &amp; Jadwal</button>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <aside class="panel panel-ringkasan" id="ringkasanPanel">
+            <h3>Ringkasan Pesanan</h3>
+            <div id="isiRingkasan">
+              <p style="color:var(--abu); font-size:0.9rem;">Belum ada layanan yang dipilih. Mulai dari langkah 1 dulu.</p>
+            </div>
+
+            <div class="ringkasan-item total">
+              <span>Total Estimasi</span>
+              <span class="nilai" id="totalHarga">Rp 0</span>
+            </div>
+
+            <div class="info-bayar">
+              <strong>Catatan:</strong> Pembayaran langsung di kasir setelah selesai dilayani (tunai, QRIS, atau transfer).
+            </div>
+          </aside>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
-  <!-- Kolofon koran -->
+  <!-- Kaki halaman -->
   <footer>
     <div class="container">
-      <div class="kolofon">
-        <div class="nama-koran">SAKSU<span>.</span> &mdash; SALON KELOMPOK SATU</div>
-        <p>Diterbitkan oleh Kelompok 1 Kelas B &middot; Sistem dan Teknologi Informasi &middot; Universitas Muhammadiyah Pringsewu</p>
-        <p>Jl. Veteran No. 60, Pringsewu, Lampung 35373 &middot; WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
-        <div class="tautan">
-          <a href="index.html">Beranda</a>
-          <a href="layanan.html">Layanan</a>
-          <a href="booking.html">Booking</a>
-          <a href="konfirmasi.html">Konfirmasi</a>
-          <a href="tentang.html">Tentang</a>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <strong>SAKSU &mdash; Salon Kelompok Satu</strong>
+          <p style="margin-top:8px;">Jl. Veteran No. 60, Pringsewu, Lampung 35373<br>WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
         </div>
-        <div class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</div>
+        <div class="col-md-6">
+          <p>Jam buka: Selasa&ndash;Kamis 09.00&ndash;19.00, Jumat&ndash;Minggu 09.00&ndash;20.00, Senin libur.</p>
+          <nav class="tautan">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="booking.html">Booking</a>
+            <a href="konfirmasi.html">Konfirmasi</a>
+            <a href="tentang.html">Tentang</a>
+          </nav>
+        </div>
       </div>
+      <p class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</p>
     </div>
   </footer>
 
@@ -194,13 +176,5 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/booking.js"></script>
-  <script>
-    // Tanggal edisi koran hari ini
-    (function () {
-      var s = new Date();
-      document.getElementById("tanggalKoran").textContent =
-        NAMA_HARI[s.getDay()] + ", " + s.getDate() + " " + NAMA_BULAN[s.getMonth()] + " " + s.getFullYear();
-    })();
-  </script>
 </body>
 </html>
