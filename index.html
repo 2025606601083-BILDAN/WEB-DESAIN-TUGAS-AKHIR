@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="halaman-beranda">
 
   <!-- Masthead koran: nameplate + garis tanggal/edisi + daftar isi -->
   <header class="masthead">
@@ -50,128 +50,80 @@
   </header>
 
   <main>
-    <!-- Berita utama halaman depan -->
-    <section>
-      <div class="container">
-        <div class="row g-5 align-items-start">
-          <div class="col-lg-7 berita-utama">
-            <span class="kicker">Berita Utama &middot; Salon &amp; Grooming</span>
-            <h1>Salonnya <em>Gen Milenial</em>, Kualitas bukan murahan.</h1>
-            <p class="lead">Pilih layanan, tentuin Hairstylist langgananmu, lalu pilih waktunya. Booking nya cepat, jadi waktu datang tinggal Konfirmasi.</p>
-            <div class="berita-cta">
-              <a href="booking.html" class="btn btn-utama">Booking Sekarang</a>
-              <a href="layanan.html" class="btn btn-outline">Lihat Daftar Harga</a>
-            </div>
-            <p class="berita-jam">
-              Buka Selasa - Kamis (09.00 - 19.00), Jumat (09.00 - 20.00), Sabtu - Minggu (09.00 - 20.00 WIB). Senin libur.
-            </p>
-            <p class="berita-rating">&#9733; 5 / 5 <span>&mdash; dari 10.000+ pelanggan</span></p>
-          </div>
-          <div class="col-lg-5">
-            <figure class="foto-berita reveal">
-              <img src="img/hero.jpg" alt="Suasana salon SAKSU">
-              <figcaption><strong>Foto:</strong> Suasana salon SAKSU &mdash; Jl. Veteran No. 60, Pringsewu.</figcaption>
-            </figure>
-          </div>
+    <!-- Berita utama ASIMETRIS: foto miring di kanan, blok teks menimpa foto -->
+    <div class="berita-pecah">
+      <figure class="foto-berita reveal">
+        <img src="img/hero.jpg" alt="Suasana salon SAKSU">
+      </figure>
+      <div class="berita-pecah-teks reveal">
+        <span class="kicker">Berita Utama &middot; Salon &amp; Grooming</span>
+        <h1>Salonnya <em>Gen Milenial</em>, Kualitas bukan murahan.</h1>
+        <p class="lead">Pilih layanan, tentuin Hairstylist langgananmu, lalu pilih waktunya. Booking nya cepat, jadi waktu datang tinggal Konfirmasi.</p>
+        <div class="berita-cta">
+          <a href="booking.html" class="btn btn-utama">Booking Sekarang</a>
+          <a href="layanan.html" class="btn btn-outline">Lihat Daftar Harga</a>
         </div>
+        <p class="berita-jam">
+          Buka Selasa - Kamis (09.00 - 19.00), Jumat (09.00 - 20.00), Sabtu - Minggu (09.00 - 20.00 WIB). Senin libur.
+        </p>
+        <p class="berita-rating">&#9733; 5 / 5 <span>&mdash; dari 10.000+ pelanggan</span></p>
       </div>
-    </section>
+      <p class="foto-kredit"><strong>Foto:</strong> Suasana salon SAKSU &mdash; Jl. Veteran No. 60, Pringsewu.</p>
+    </div>
 
-    <!-- Jadwal hari ini + catatan redaksi -->
-    <section class="section-alt">
-      <div class="container">
-        <div class="row g-5 align-items-start">
-          <div class="col-md-5">
-            <div class="papan-jadwal reveal">
-              <div class="papan-kepala">Jadwal Hari Ini</div>
-              <div class="papan-isi">
-                <p class="sub" id="papanTanggal">Memuat tanggal...</p>
-                <div id="chipJamHariIni"></div>
-                <p class="catatan">Senin libur. Booking terakhir 1 jam sebelum tutup. Jam di atas jam buka hari ini &mdash; amankan lewat halaman Booking.</p>
-                <a href="booking.html" class="btn btn-utama btn-kecil" style="margin-top:14px;">Booking Jam Ini</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-7">
-            <div class="section-head reveal">
-              <span class="kicker">Catatan Redaksi</span>
-              <h2>Biar gk nunggu lagi cuy</h2>
-              <p>Salon modern &amp; milenial di Pringsewu</p>
-            </div>
-            <div class="daftar-alasan">
-              <div class="alasan reveal">
-                <span class="no">01</span>
-                <div>
-                  <h3>Jadwal jelas, langsung dilayani</h3>
-                  <p>Selesai booking langsung reservasi. Datang 5 sampai 10 menit sebelum jamnya, nggak perlu antri lama lagi dehhh</p>
-                </div>
-              </div>
-              <div class="alasan reveal">
-                <span class="no">02</span>
-                <div>
-                  <h3>Bebas pilih Hairstylist sendiri</h3>
-                  <p>harga ramah dikantong dan budget pelajar.</p>
-                </div>
-              </div>
-              <div class="alasan reveal">
-                <span class="no">03</span>
-                <div>
-                  <h3>Bayar di tempat, harga sesuai daftar</h3>
-                  <p>Tidak perlu transfer DP di awal. Harga yang tampil di web sama persis dengan di kasir. Bisa bayar pakai tunai, QRIS, atau transfer.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- Ticker berjalan: tiga langkah booking, bukan section -->
+    <div class="ticker">
+      <div class="ticker-isi">
+        <span>Pilih layanan</span><i>&middot;</i><span>Atur tanggal &amp; jam</span><i>&middot;</i><span>Datang &amp; potong</span><i>&middot;</i><span>Bayar di tempat</span><i>&middot;</i><span>Pilih layanan</span><i>&middot;</i><span>Atur tanggal &amp; jam</span><i>&middot;</i><span>Datang &amp; potong</span><i>&middot;</i><span>Bayar di tempat</span><i>&middot;</i>
       </div>
-    </section>
+    </div>
 
-    <!-- Iklan baris: layanan populer -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">Iklan Baris</span>
-          <h2>Paling sering dipesan</h2>
-          <p>Beberapa pilihan yang paling ramai di-booking belakangan ini. Klik salah satu baris buat langsung booking.</p>
-        </div>
-        <ul class="daftar-harga" id="populerList"></ul>
-        <p style="margin-top:20px;"><a href="layanan.html" style="font-weight:700;">Lihat semua layanan &rarr;</a></p>
+    <!-- Strip jadwal hitam full-bleed: pengumuman, bukan section -->
+    <div class="strip-jadwal">
+      <div class="strip-jadwal-dalam">
+        <p class="strip-jadwal-label"><span class="lampu">&bull;</span> Buka hari ini &mdash; <span id="papanTanggal">Memuat tanggal...</span></p>
+        <div id="chipJamHariIni"></div>
+        <p class="strip-jadwal-catatan">Senin libur. Booking terakhir 1 jam sebelum tutup. Jam di atas jam buka hari ini &mdash; amankan lewat halaman Booking.</p>
+        <a href="booking.html" class="btn btn-kertas">Booking Jam Ini &rarr;</a>
       </div>
-    </section>
+    </div>
 
-    <!-- Petunjuk: cara booking -->
-    <section class="section-alt">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">Petunjuk Pembaca</span>
-          <h2>Tiga langkah aja, beres</h2>
-        </div>
-        <div class="cara-list">
-          <div class="cara-item reveal">
-            <span class="no">1</span>
-            <div>
-              <h3>Pilih layanan &amp; Hairstylist</h3>
-              <p>Masuk ke menu Booking, pilih potongan atau perawatan yang kamu mau, lalu pilih Hairstylist yang mau nangani.</p>
-            </div>
-          </div>
-          <div class="cara-item reveal">
-            <span class="no">2</span>
-            <div>
-              <h3>Tentukan tanggal &amp; jam</h3>
-              <p>Jam yang sudah terisi otomatis terkunci dan terbooking, jadi aman nggak bakal tabrakan jadwal sama pelanggan lain.</p>
-            </div>
-          </div>
-          <div class="cara-item reveal">
-            <span class="no">3</span>
-            <div>
-              <h3>Isi nama &amp; simpan kode</h3>
-              <p>Masukkan nama dan nomor WhatsApp aktif ya jangan nipu. Setelah kode booking keluar, tinggal tunjukkan ke kasir waktu sampai.</p>
-            </div>
-          </div>
-        </div>
-        <p style="margin-top:28px;"><a href="booking.html" class="btn btn-utama">Mulai Booking</a></p>
+    <!-- Kutipan besar + catatan pinggir (pengganti daftar alasan 01-03) -->
+    <div class="catatan-redaksi">
+      <blockquote class="kutipan-besar reveal">
+        <span class="tanda-kutip">&ldquo;</span>Biar gk nunggu lagi cuy
+        <cite>&mdash; Catatan Redaksi, SAKSU &middot; Salon modern &amp; milenial di Pringsewu</cite>
+      </blockquote>
+      <div class="catatan-pinggir">
+        <aside class="catatan reveal">
+          <h3>Jadwal jelas, langsung dilayani</h3>
+          <p>Selesai booking langsung reservasi. Datang 5 sampai 10 menit sebelum jamnya, nggak perlu antri lama lagi dehhh</p>
+        </aside>
+        <aside class="catatan reveal">
+          <h3>Bebas pilih Hairstylist sendiri</h3>
+          <p>harga ramah dikantong dan budget pelajar.</p>
+        </aside>
+        <aside class="catatan reveal">
+          <h3>Bayar di tempat, harga sesuai daftar</h3>
+          <p>Tidak perlu transfer DP di awal. Harga yang tampil di web sama persis dengan di kasir. Bisa bayar pakai tunai, QRIS, atau transfer.</p>
+        </aside>
       </div>
-    </section>
+    </div>
+
+    <!-- Iklan baris populer: strip geser horizontal, bukan daftar vertikal -->
+    <div class="populer-wrap">
+      <div class="populer-kepala">
+        <span class="kicker">Iklan Baris &mdash; Paling sering dipesan</span>
+        <span class="geser-petunjuk">Geser &rarr;</span>
+      </div>
+      <ul class="strip-populer" id="populerList"></ul>
+      <p class="populer-kaki"><a href="layanan.html">Lihat semua layanan &rarr;</a></p>
+    </div>
+
+    <!-- Bar bawah nempel (HP saja): jalan pintas booking -->
+    <div class="bar-bawah">
+      <a href="booking.html" class="btn btn-utama">Booking Sekarang</a>
+    </div>
   </main>
 
   <!-- Kolofon koran -->

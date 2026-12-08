@@ -2,6 +2,17 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [6.2.0] — 8 Desember 2026
+
+- Perombakan tumpukan beranda (masalah: deretan section `kicker + h2 + paragraf` dengan latar `.section-alt` bergantian masih terbaca seperti template AI). Beranda tidak lagi berupa deretan section yang sama: pola `section-head` dan latar `.section-alt` dihapus dari beranda.
+- Berita utama dibuat asimetris: foto miring/offset di kanan, blok teks menimpa foto dengan latar kertas (bukan lagi teks-kiri foto-kanan yang simetris).
+- Layanan populer bukan lagi daftar vertikal, melainkan strip geser horizontal (scroll-snap, kartu mengintip dari tepi layar, khas aplikasi HP).
+- Jadwal hari ini bukan lagi "section": jadi strip hitam full-bleed (pengumuman) dengan teks kertas dan chip jam terang.
+- Alasan 01–03 bukan lagi daftar bernomor vertikal: jadi satu kutipan besar (pull-quote) + tiga catatan pinggir yang menjorok beda-beda.
+- Cara booking 3 langkah bukan lagi section: diganti ticker berjalan "Pilih · Atur · Datang" (animasi CSS) + sticky bottom bar "Booking Sekarang" di HP.
+- Lebar tidak seragam: ada bagian full-bleed, ada yang menjorok, ada yang offset — tidak semua dibungkus `.container` yang sama.
+- Isi/konten tidak berubah; semua hook JS beranda (`#tanggalKoran`, `#papanTanggal`, `#chipJamHariIni`, `#populerList`) tetap. Palet koran, sudut tajam, tanpa dark mode tetap dipertahankan.
+
 ## [6.1.0] — 8 Desember 2026
 
 - Dark mode dihapus total atas permintaan user: tombol mode gelap dihapus dari semua halaman, kode dark mode di `js/main.js` dihapus, dan seluruh aturan `body.dark` di CSS dihapus. Web kini hanya punya satu tampilan (koran siang).
