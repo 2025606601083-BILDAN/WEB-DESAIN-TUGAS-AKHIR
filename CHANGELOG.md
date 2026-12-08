@@ -2,6 +2,16 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [5.0.0] — 8 Desember 2026
+
+- Konsep baru **"Papan & Struk"**: web didesain seperti interior salon sungguhan — papan harga di dinding, papan jadwal hari ini, foto polaroid, linimasa, dan struk kasir. Struktur pola template AI (hero + 3 kartu fitur + grid 3 kartu + 3 langkah + footer 3 kolom) dihapus seluruhnya.
+- Beranda: pita teks berjalan, papan nama toko (tanpa hero foto), papan jadwal hari ini yang dihitung dari `js/data.js`, daftar harga populer, linimasa alur booking, footer berbentuk struk.
+- Layanan: kartu diganti daftar harga (nama … harga, garis titik-titik), hairstylist jadi foto polaroid miring.
+- Booking: langkah jadi kolom vertikal di kiri, ringkasan jadi struk di kanan.
+- Konfirmasi: bukti booking berbentuk struk dengan kode monospace.
+- Tentang: cerita jadi linimasa 2021–sekarang, statistik jadi strip tanpa kartu.
+- Logika booking tidak berubah (`js/data.js`, `js/main.js`, `js/booking.js` tetap sama).
+
 ## [4.0.0] — 8 Desember 2026
 
 - Redesain UI penuh dengan **Bootstrap 5.3** (CDN) — grid, layout, dan komponen.

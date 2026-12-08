@@ -34,19 +34,21 @@
     <section>
       <div class="container">
         <div class="section-head">
-          <span class="label">Reservasi Online</span>
+          <span class="kicker">Reservasi Online</span>
           <h2>Booking Layanan</h2>
           <p>Ikuti 3 langkah di bawah ini cuy. Jam yang tercoret artinya sudah dibooking orang lain.</p>
         </div>
 
-        <div class="stepper" id="stepper">
-          <button type="button" class="step aktif" data-step="1"><span class="no">1</span> Pilih Layanan</button>
-          <button type="button" class="step" data-step="2"><span class="no">2</span> Hairstylist &amp; Jam</button>
-          <button type="button" class="step" data-step="3"><span class="no">3</span> Data Diri</button>
-        </div>
-
         <div class="row g-4 align-items-start">
-          <div class="col-lg-8">
+          <div class="col-lg-3">
+            <div class="stepper" id="stepper">
+              <button type="button" class="step aktif" data-step="1"><span class="no">1</span> Pilih Layanan</button>
+              <button type="button" class="step" data-step="2"><span class="no">2</span> Hairstylist &amp; Jam</button>
+              <button type="button" class="step" data-step="3"><span class="no">3</span> Data Diri</button>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
             <div class="panel">
               <!-- Step 1 -->
               <div class="step-isi" id="step1">
@@ -120,8 +122,8 @@
             </div>
           </div>
 
-          <div class="col-lg-4">
-            <aside class="panel panel-ringkasan" id="ringkasanPanel">
+          <div class="col-lg-3">
+            <aside class="panel panel-ringkasan struk" id="ringkasanPanel">
               <h3>Ringkasan Pesanan</h3>
               <div id="isiRingkasan">
                 <p style="color:var(--abu); font-size:0.9rem;">Belum ada layanan yang dipilih. Mulai dari langkah 1 dulu.</p>
@@ -135,6 +137,7 @@
               <div class="info-bayar">
                 <strong>Catatan:</strong> Pembayaran langsung di kasir setelah selesai dilayani (tunai, QRIS, atau transfer).
               </div>
+              <p class="struk-kaki">- - - SAKSU SALON - - -</p>
             </aside>
           </div>
         </div>
@@ -142,34 +145,24 @@
     </section>
   </main>
 
+  <div class="tiang-barber" aria-hidden="true"></div>
+
   <footer>
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="logo">Saksu<span>.</span></a>
-          <p style="margin-top:10px;">Salon di Pringsewu harga pelajar.Datang sesuai jadwal, no antri club, pulang langsung rapi.</p>
+      <div class="footer-struk">
+        <div class="garis"></div>
+        <div>SAKSU SALON — SALON BY KELOMPOK SATU</div>
+        <div>Jl. Veteran No. 60, Pringsewu, Lampung 35373</div>
+        <div>WA 0812-3456-7890 · IG @saksu.salon · hello@saksu.id</div>
+        <div class="tautan">
+          <a href="index.html">Beranda</a>
+          <a href="layanan.html">Layanan</a>
+          <a href="booking.html">Booking</a>
+          <a href="konfirmasi.html">Konfirmasi</a>
+          <a href="tentang.html">Tentang</a>
         </div>
-        <div>
-          <h4>Halaman</h4>
-          <ul>
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
-            <li><a href="booking.html">Booking</a></li>
-            <li><a href="konfirmasi.html">Konfirmasi</a></li>
-            <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Kontak</h4>
-          <ul>
-            <li>Jl. Veteran No. 60, Pringsewu, Lampung 35373</li>
-            <li>WA: 0812-3456-7890</li>
-            <li>IG: @saksu.salon</li>
-            <li>hello@saksu.id</li>
-          </ul>
-        </div>
+        <div class="copyright">2026 SAKSU Salon — salon by kelompok satu.</div>
       </div>
-      <div class="copyright">2026 SAKSU Salon — salon by kelompok satu.</div>
     </div>
   </footer>
 
