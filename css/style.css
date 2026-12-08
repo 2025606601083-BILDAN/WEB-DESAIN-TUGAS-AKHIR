@@ -112,14 +112,13 @@ section { padding: 44px 0; }
 .nav-menu a:hover { color: var(--merah); background: var(--kertas-putih); }
 .nav-menu a.aktif { background: var(--tinta); color: var(--kertas); }
 .nav-aksi { display: flex; align-items: center; gap: 8px; }
-#btnMode, #btnHamburger {
+#btnHamburger {
   background: transparent; border: 1.5px solid var(--tinta);
   color: var(--tinta); width: 36px; height: 36px;
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; border-radius: 0;
 }
-#btnMode:hover, #btnHamburger:hover { background: var(--tinta); color: var(--kertas); }
-#btnMode svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+#btnHamburger:hover { background: var(--tinta); color: var(--kertas); }
 #btnHamburger { display: none; }
 #btnHamburger svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
 
@@ -558,70 +557,10 @@ footer { margin-top: 20px; }
   .kotak-cari input { min-width: 0; width: 100%; }
 }
 
-/* ---------- Dark mode: koran edisi malam ---------- */
-body.dark { background: #1d1a16; color: #ece7d8; }
-body.dark .section-alt, body.dark .panel, body.dark .card-layanan-pilih,
-body.dark .card-hairstylist-pilih, body.dark .step, body.dark .riwayat-item,
-body.dark .kartu-konfirmasi, body.dark .modal-kotak, body.dark .empty-state,
-body.dark .struk, body.dark .kupon, body.dark .papan-jadwal,
-body.dark .kotak-fakta, body.dark .konfirmasi-head {
-  background: #262219; border-color: #3d382c; color: #ece7d8;
-}
-body.dark .masthead, body.dark .nav-atas { background: #1d1a16; }
-body.dark .nameplate a, body.dark .nameplate h1 { color: #ece7d8; }
-body.dark .masthead-bawah { border-top-color: #ece7d8; border-bottom-color: #ece7d8; }
-body.dark .masthead-bawah strong { color: #ece7d8; }
-body.dark .nav-menu { border-bottom-color: #ece7d8; }
-body.dark .nav-menu li + li { border-left-color: #3d382c; }
-body.dark .nav-menu a { color: #ece7d8; }
-body.dark .nav-menu a:hover { background: #2e2a22; color: #ece7d8; }
-body.dark .nav-menu a.aktif { background: #ece7d8; color: #1d1a16; }
-body.dark #btnMode, body.dark #btnHamburger { border-color: #ece7d8; color: #ece7d8; }
-body.dark #btnMode:hover, body.dark #btnHamburger:hover { background: #ece7d8; color: #1d1a16; }
-body.dark .section-head p, body.dark .alasan p, body.dark .cara-item p,
-body.dark .form-group small, body.dark .berita-utama .lead,
-body.dark .berita-jam, body.dark .kolumnis .peran, body.dark .baris-detail span:first-child {
-  color: #a9a294;
-}
-body.dark .step { color: #a9a294; }
-body.dark .step.aktif { background: #ece7d8; color: #1d1a16; }
-body.dark .step.aktif .no { background: var(--merah); color: #fff; }
-body.dark .step.selesai { color: #ece7d8; }
-body.dark .kotak-cari input, body.dark .form-group input, body.dark .form-group textarea {
-  background: #262219; border-color: #ece7d8; color: #ece7d8;
-}
-body.dark .slot.penuh { background: #2a261e; color: #7d7668; border-color: #3d382c; }
-body.dark .chip { border-color: #ece7d8; color: #ece7d8; }
-body.dark .chip.aktif { background: #ece7d8; border-color: #ece7d8; color: #1d1a16; }
-body.dark .chip-jam { border-color: #ece7d8; color: #ece7d8; background: #262219; }
-body.dark .baris-harga .ket, body.dark .baris-harga .nama { color: #ece7d8; }
-body.dark a.baris-harga:hover { background: #2e2a22; }
-body.dark .papan-jadwal .papan-kepala, body.dark .kotak-fakta .fakta-kepala { background: #ece7d8; color: #1d1a16; }
-body.dark .kolumnis { border-top-color: #ece7d8; }
-body.dark .kolumnis-foto { border-color: #ece7d8; }
-body.dark .foto-berita img, body.dark .foto-arsip img { border-color: #ece7d8; }
-body.dark .daftar-alasan, body.dark .cara-list, body.dark .daftar-harga,
-body.dark .riwayat-list, body.dark .kolofon { border-top-color: #ece7d8; }
-body.dark .btn-utama { background: #ece7d8; border-color: #ece7d8; color: #1d1a16; }
-body.dark .btn-utama:hover { background: var(--merah); border-color: var(--merah); color: #fff; }
-body.dark .btn-outline { border-color: #ece7d8; color: #ece7d8; }
-body.dark .btn-outline:hover { background: #ece7d8; color: #1d1a16; }
-body.dark .promo-banner { background: #100e0b; }
-body.dark .kupon { border-color: #ece7d8; }
-body.dark .info-bayar { background: #2a261e; border-color: #ece7d8; }
-body.dark .catatan-lokasi { background: #2a261e; border-color: #ece7d8; }
-body.dark .card-layanan-pilih.selected { border-color: #ece7d8; }
-body.dark .card-hairstylist-pilih.selected { border-color: #ece7d8; }
-body.dark .riwayat-item:hover { background: #2e2a22; }
-body.dark .stepper { border-color: #ece7d8; background: #262219; }
-body.dark .step + .step { border-left-color: #3d382c; }
-body.dark .fakta-baris .label { color: #a9a294; }
-body.dark .kolofon { border-top-color: #ece7d8; }
-body.dark .kolofon p, body.dark .copyright { color: #a9a294; }
 
 /* ---------- Cetak ---------- */
 @media print {
-  .masthead-atas, .nav-atas, footer, .aksi-konfirmasi, .nav-aksi, #btnMode, #btnHamburger { display: none !important; }
+  .masthead-atas, .nav-atas, footer, .aksi-konfirmasi, .nav-aksi, #btnHamburger { display: none !important; }
   body { background: #fff; }
   .kartu-konfirmasi { box-shadow: none; }
 }

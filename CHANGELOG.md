@@ -2,6 +2,10 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [6.1.0] — 8 Desember 2026
+
+- Dark mode dihapus total atas permintaan user: tombol mode gelap dihapus dari semua halaman, kode dark mode di `js/main.js` dihapus, dan seluruh aturan `body.dark` di CSS dihapus. Web kini hanya punya satu tampilan (koran siang).
+
 ## [6.0.0] — 8 Desember 2026
 
 - Konsep baru **"Koran Salon"**: web didesain seperti koran/majalah salon — masthead besar ala nameplate koran (nama SAKSU + garis tanggal/edisi), layanan sebagai iklan baris, hairstylist sebagai kolumnis dengan byline, booking sebagai kupon yang digunting dari koran (border putus-putus), dan konfirmasi sebagai kliping koran. Struktur pola v5 (papan & struk, pita jalan, tiang barber, polaroid) dihapus seluruhnya.
