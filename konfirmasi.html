@@ -14,23 +14,41 @@
 
   <!-- Halaman Konfirmasi: bukti booking (kode + detail) dan riwayat booking di perangkat ini, datanya dibaca dari localStorage -->
   <!-- Navigasi atas (sama di semua halaman) -->
-  <nav class="nav-atas">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">Saksu<span>.</span></a>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
-        <li><a href="booking.html">Booking</a></li>
-        <li><a href="konfirmasi.html">Konfirmasi</a></li>
-        <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
-      </ul>
-      <div class="nav-aksi">
-        <button type="button" id="btnMode" title="Ganti mode terang/gelap"><span id="iconMode"></span></button>
-        <a href="booking.html" class="btn btn-utama nav-cta">Booking Sekarang</a>
-        <button type="button" id="btnHamburger" title="Menu"></button>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-atas">
+        <span class="kota">Pringsewu, Lampung</span>
+        <span class="edisi">Edisi No. 06 &middot; Studi Kasus 6</span>
+        <div class="nav-aksi">
+          <a href="booking.html" class="btn btn-utama nav-cta">Booking</a>
+          <button type="button" id="btnMode" title="Ganti mode terang/gelap"><span id="iconMode"></span></button>
+          <button type="button" id="btnHamburger" title="Menu"></button>
+        </div>
+      </div>
+      <div class="nameplate">
+        <a href="index.html"><h1>SAKSU<span class="titik-merah">.</span></h1></a>
+        <div class="tagline">Salon Kelompok Satu</div>
+      </div>
+      <div class="masthead-bawah">
+        <span><strong id="tanggalKoran">Memuat tanggal...</strong></span>
+        <span class="pemisah">&middot;</span>
+        <span>Jl. Veteran No. 60, Pringsewu</span>
+        <span class="pemisah">&middot;</span>
+        <span>Gratis dibaca</span>
       </div>
     </div>
-  </nav>
+    <nav class="nav-atas">
+      <div class="container">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="konfirmasi.html">Konfirmasi</a></li>
+          <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
 
   <!-- Isi utama halaman -->
   <main>
@@ -52,7 +70,8 @@
               <div class="ceklis">
                 <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </div>
-              <h1 style="font-size:1.35rem;">Reservasi Tercatat</h1>
+              <span class="kicker">Kliping Koran &middot; Bukti Reservasi</span>
+              <h1 style="font-size:1.35rem; margin-top:8px;">Reservasi Tercatat</h1>
               <p style="font-size:0.88rem; opacity:0.82; margin-top:6px;">Tunjukkan kode di bawah ini ke kasir saat datang</p>
               <div class="kode-booking" id="kodeBooking">SAKSU-0000</div>
             </div>
@@ -81,7 +100,7 @@
 
           <!-- Riwayat booking yang pernah dibuat di perangkat ini -->
           <div class="riwayat-wrap">
-            <h3>Riwayat booking di perangkat ini</h3>
+            <h3>Arsip booking di perangkat ini</h3>
             <p style="font-size:0.84rem; color:var(--abu);">Klik salah satu riwayat di bawah kalau mau lihat lagi detail kodenya.</p>
             <div id="riwayatList" class="riwayat-list"></div>
           </div>
@@ -90,16 +109,13 @@
     </section>
   </main>
 
-  <div class="tiang-barber" aria-hidden="true"></div>
-
   <!-- Kaki halaman -->
   <footer>
     <div class="container">
-      <div class="footer-struk">
-        <div class="garis"></div>
-        <div>SAKSU SALON — SALON BY KELOMPOK SATU</div>
-        <div>Jl. Veteran No. 60, Pringsewu, Lampung 35373</div>
-        <div>WA 0812-3456-7890 · IG @saksu.salon · hello@saksu.id</div>
+      <div class="kolofon">
+        <div class="nama-koran">SAKSU<span>.</span> &mdash; SALON KELOMPOK SATU</div>
+        <p>Diterbitkan oleh Kelompok 1 Kelas B &middot; Sistem dan Teknologi Informasi &middot; Universitas Muhammadiyah Pringsewu</p>
+        <p>Jl. Veteran No. 60, Pringsewu, Lampung 35373 &middot; WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
         <div class="tautan">
           <a href="index.html">Beranda</a>
           <a href="layanan.html">Layanan</a>
@@ -107,7 +123,7 @@
           <a href="konfirmasi.html">Konfirmasi</a>
           <a href="tentang.html">Tentang</a>
         </div>
-        <div class="copyright">2026 SAKSU Salon — salon by kelompok satu</div>
+        <div class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</div>
       </div>
     </div>
   </footer>
@@ -117,6 +133,13 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
+    // Tanggal edisi koran hari ini
+    (function () {
+      var s = new Date();
+      document.getElementById("tanggalKoran").textContent =
+        NAMA_HARI[s.getDay()] + ", " + s.getDate() + " " + NAMA_BULAN[s.getMonth()] + " " + s.getFullYear();
+    })();
+
     const kosong = document.getElementById("kosong");
     const isi = document.getElementById("isiKonfirmasi");
     let bookingAktif = JSON.parse(localStorage.getItem("saksuBookingTerakhir") || "null");
@@ -171,10 +194,10 @@
         const kartu = document.createElement("div");
         kartu.className = "riwayat-item" + (bookingAktif && r.kode === bookingAktif.kode ? " aktif-kartu" : "");
         kartu.innerHTML =
-          "<div><strong>" + r.kode + "</strong> · " + r.layanan +
+          "<div><strong>" + r.kode + "</strong> &middot; " + r.layanan +
           '<br><span style="color:var(--abu);">Hairstylist: ' + namaHairstylist + "</span></div>" +
           '<div style="text-align:right;"><span style="color:var(--abu);">' +
-          NAMA_HARI[dd.getDay()] + ", " + dd.getDate() + " " + NAMA_BULAN[dd.getMonth()] + " · " + r.jam + " WIB" +
+          NAMA_HARI[dd.getDay()] + ", " + dd.getDate() + " " + NAMA_BULAN[dd.getMonth()] + " &middot; " + r.jam + " WIB" +
           "</span><br><strong>" + formatRupiah(r.harga) + "</strong></div>";
 
         kartu.addEventListener("click", function () {

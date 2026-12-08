@@ -2,6 +2,19 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [6.0.0] — 8 Desember 2026
+
+- Konsep baru **"Koran Salon"**: web didesain seperti koran/majalah salon — masthead besar ala nameplate koran (nama SAKSU + garis tanggal/edisi), layanan sebagai iklan baris, hairstylist sebagai kolumnis dengan byline, booking sebagai kupon yang digunting dari koran (border putus-putus), dan konfirmasi sebagai kliping koran. Struktur pola v5 (papan & struk, pita jalan, tiang barber, polaroid) dihapus seluruhnya.
+- Palet baru: kertas `#f4f1ea`, tinta `#1a1a1a`, merah barber `#b3392e` sebagai satu-satunya aksen (menggantikan hijau tua/krem/emas v5). Maksimal 3 warna + netral; tanpa gradien ungu/biru, teal, hijau emerald, atau emas.
+- Border-radius: koran itu sudutnya tajam — hampir semua elemen radius 0, termasuk semua komponen Bootstrap (dimatikan lewat variabel `--bs-border-radius`). Variabel `--radius` dihapus. Yang boleh bulat hanya cap/stempel bundar (`.ceklis`). Tidak ada lagi `999px` di CSS.
+- Navigasi bukan navbar standar: "daftar isi koran" berupa bar indeks tipis di bawah masthead; di HP jadi drawer samping "DAFTAR ISI".
+- Beranda: berita utama + foto berita, kotak jadwal hari ini, catatan redaksi bernomor, iklan baris populer, petunjuk cara booking (bukan kartu langkah).
+- Layanan: iklan baris dengan filter dan pencarian, kolumnis tampil sebagai artikel byline dua kolom (bukan grid kartu).
+- Booking: strip langkah bernomor di atas, formulir jadi kupon, ringkasan tetap struk di kanan.
+- Konfirmasi: bukti booking jadi kliping koran, riwayat jadi arsip (baris dengan garis pemisah).
+- Tentang: cerita jadi tajuk rencana dengan huruf awal besar dan kolom koran, statistik jadi kotak fakta, jam buka dan kontak jadi tabel koran, form pesan jadi "surat pembaca".
+- Logika booking tidak berubah (`js/data.js`, `js/main.js`, `js/booking.js` tetap sama). Komentar penjelas dan `aria-label` Adnan (`layanan.html`) dan Affan (`konfirmasi.html`) dipertahankan.
+
 ## [5.0.0] — 8 Desember 2026
 
 - Konsep baru **"Papan & Struk"**: web didesain seperti interior salon sungguhan — papan harga di dinding, papan jadwal hari ini, foto polaroid, linimasa, dan struk kasir. Struktur pola template AI (hero + 3 kartu fitur + grid 3 kartu + 3 langkah + footer 3 kolom) dihapus seluruhnya.

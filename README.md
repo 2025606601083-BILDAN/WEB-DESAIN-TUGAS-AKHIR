@@ -9,21 +9,21 @@ Repositori ini berisi source code website booking salon **SAKSU** untuk tugas pr
 4. Indah Zahrotul Aini
 5. Affan Cahya Sadio
 
-## Konsep Desain — "Papan & Struk"
-Web ini didesain seperti interior salon sungguhan, bukan seperti template website: papan harga di dinding (daftar layanan), papan jadwal hari ini (jam buka yang dihitung dari data), foto polaroid hairstylist yang ditempel miring, linimasa cerita salon, dan struk kasir untuk ringkasan + bukti booking. Pita teks berjalan di atas beranda meniru papan pengumuman toko.
+## Konsep Desain — "Koran Salon"
+Web ini didesain seperti koran/majalah salon, bukan seperti template website: masthead besar ala nameplate koran lengkap dengan garis tanggal dan edisi, daftar layanan sebagai iklan baris (bukan kartu), hairstylist sebagai kolumnis dengan byline, booking sebagai kupon yang digunting dari koran (border putus-putus), dan bukti booking sebagai kliping koran. Sudutnya tajam seperti kertas koran — hampir semua elemen radius 0, yang boleh bulat hanya cap/stempel. Paletnya cuma tiga warna: kertas `#f4f1ea`, tinta `#1a1a1a`, dan merah barber `#b3392e` sebagai satu-satunya aksen.
 
 ## Teknologi
-- HTML5 + **Bootstrap 5.3** (CDN) untuk grid dan komponen.
-- CSS custom di `css/style.css` — palet hijau tua `#1e3d2b`, krem `#f7f2e7`, emas `#c9a227`.
+- HTML5 + **Bootstrap 5.3** (CDN) untuk grid, tabel, dan komponen form.
+- CSS custom di `css/style.css` — palet kertas `#f4f1ea`, tinta `#1a1a1a`, merah barber `#b3392e`; radius sudut dimatikan di semua komponen Bootstrap lewat variabel `--bs-border-radius`.
 - Font Sora (judul) dan Inter (isi) dari Google Fonts.
 - JavaScript + `localStorage` untuk data dummy dan riwayat booking.
 
 ## Isi Halaman
-- `index.html` : Papan nama toko, foto polaroid, papan jadwal hari ini (dihitung dari `js/data.js`), daftar alasan, daftar harga populer, dan linimasa alur booking.
-- `layanan.html` : Daftar harga lengkap dengan filter kategori, kolom pencarian, dan foto polaroid tim Hairstylist.
-- `booking.html` : Form booking 3 langkah (pilih layanan, pilih Hairstylist dan jam, lalu isi data diri) dengan langkah di kolom kiri dan ringkasan struk di kolom kanan.
-- `konfirmasi.html` : Bukti reservasi berbentuk struk, kode booking, cetak/simpan PDF, pembatalan, dan riwayat dari localStorage.
-- `tentang.html` : Cerita salon sebagai linimasa (2021–sekarang), strip statistik, jam buka, alamat, dan form pesan.
+- `index.html` : Halaman depan koran — berita utama dengan foto, kotak jadwal hari ini (dihitung dari `js/data.js`), catatan redaksi bernomor, iklan baris layanan populer, dan petunjuk cara booking.
+- `layanan.html` : Iklan baris lengkap dengan filter kategori, kolom pencarian, dan para kolumnis (hairstylist dengan byline).
+- `booking.html` : Kupon booking 3 langkah (pilih layanan, pilih Hairstylist dan jam, lalu isi data diri) dengan strip langkah bernomor dan ringkasan struk di kanan.
+- `konfirmasi.html` : Bukti reservasi berbentuk kliping koran, kode booking, cetak/simpan PDF, pembatalan, dan arsip riwayat dari localStorage.
+- `tentang.html` : Tajuk rencana (cerita salon dengan huruf awal besar), kotak fakta, tabel jam buka dan kontak, dan form surat pembaca.
 
 ## Cara Menjalankan
 Buka file `index.html` langsung di browser (Chrome, Edge, atau Firefox), atau jalankan lewat ekstensi Live Server di VS Code. Semua data disimpan sementara di browser menggunakan `localStorage`.

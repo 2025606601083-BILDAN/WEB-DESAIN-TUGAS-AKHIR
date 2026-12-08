@@ -14,23 +14,41 @@
 
   <!-- Halaman Layanan & Hairstylist: daftar harga + foto polaroid hairstylist, dibuat otomatis dari js/data.js -->
   <!-- Navigasi atas (sama di semua halaman) -->
-  <nav class="nav-atas">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">Saksu<span>.</span></a>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
-        <li><a href="booking.html">Booking</a></li>
-        <li><a href="konfirmasi.html">Konfirmasi</a></li>
-        <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
-      </ul>
-      <div class="nav-aksi">
-        <button type="button" id="btnMode" title="Ganti mode terang/gelap"><span id="iconMode"></span></button>
-        <a href="booking.html" class="btn btn-utama nav-cta">Booking Sekarang</a>
-        <button type="button" id="btnHamburger" title="Menu"></button>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-atas">
+        <span class="kota">Pringsewu, Lampung</span>
+        <span class="edisi">Edisi No. 06 &middot; Studi Kasus 6</span>
+        <div class="nav-aksi">
+          <a href="booking.html" class="btn btn-utama nav-cta">Booking</a>
+          <button type="button" id="btnMode" title="Ganti mode terang/gelap"><span id="iconMode"></span></button>
+          <button type="button" id="btnHamburger" title="Menu"></button>
+        </div>
+      </div>
+      <div class="nameplate">
+        <a href="index.html"><h1>SAKSU<span class="titik-merah">.</span></h1></a>
+        <div class="tagline">Salon Kelompok Satu</div>
+      </div>
+      <div class="masthead-bawah">
+        <span><strong id="tanggalKoran">Memuat tanggal...</strong></span>
+        <span class="pemisah">&middot;</span>
+        <span>Jl. Veteran No. 60, Pringsewu</span>
+        <span class="pemisah">&middot;</span>
+        <span>Gratis dibaca</span>
       </div>
     </div>
-  </nav>
+    <nav class="nav-atas">
+      <div class="container">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan &amp; Hairstylist</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="konfirmasi.html">Konfirmasi</a></li>
+          <li><a href="tentang.html">Tentang &amp; Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
 
   <!-- Isi utama halaman -->
   <main>
@@ -38,7 +56,7 @@
       <div class="container">
         <!-- Bagian 1: daftar harga + filter dan pencarian -->
         <div class="section-head">
-          <span class="kicker">Daftar Harga</span>
+          <span class="kicker">Iklan Baris</span>
           <h2>Pilih layanan yang kamu butuhin</h2>
           <p>Semua harga sudah bersih tanpa tambahan biaya di kasir. Klik salah satu baris untuk langsung lanjut ke halaman booking.</p>
         </div>
@@ -59,25 +77,22 @@
       <div class="container">
         <!-- Bagian 2: kenalan sama hairstylist, datanya juga dari data.js -->
         <div class="section-head">
-          <span class="kicker">Tim Hairstylist</span>
+          <span class="kicker">Para Kolumnis</span>
           <h2>Kenalan sama Hairstylist kami dulu</h2>
           <p>Rating di bawah diambil dari penilaian pelanggan setelah potong. Kamu bisa langsung booking dengan Hairstylist pilihanmu.</p>
         </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="hairstylistGrid"></div>
+        <div class="row" id="hairstylistGrid"></div>
       </div>
     </section>
   </main>
 
-  <div class="tiang-barber" aria-hidden="true"></div>
-
   <!-- Kaki halaman -->
   <footer>
     <div class="container">
-      <div class="footer-struk">
-        <div class="garis"></div>
-        <div>SAKSU SALON — SALON BY KELOMPOK SATU</div>
-        <div>Jl. Veteran No. 60, Pringsewu, Lampung 35373</div>
-        <div>WA 0812-3456-7890 · IG @saksu.salon · hello@saksu.id</div>
+      <div class="kolofon">
+        <div class="nama-koran">SAKSU<span>.</span> &mdash; SALON KELOMPOK SATU</div>
+        <p>Diterbitkan oleh Kelompok 1 Kelas B &middot; Sistem dan Teknologi Informasi &middot; Universitas Muhammadiyah Pringsewu</p>
+        <p>Jl. Veteran No. 60, Pringsewu, Lampung 35373 &middot; WA 0812-3456-7890 &middot; IG @saksu.salon &middot; hello@saksu.id</p>
         <div class="tautan">
           <a href="index.html">Beranda</a>
           <a href="layanan.html">Layanan</a>
@@ -85,7 +100,7 @@
           <a href="konfirmasi.html">Konfirmasi</a>
           <a href="tentang.html">Tentang</a>
         </div>
-        <div class="copyright">2026 SAKSU Salon — salon by kelompok satu</div>
+        <div class="copyright">&copy; 2026 SAKSU Salon &mdash; Semua data di situs ini adalah data dummy untuk tugas kuliah.</div>
       </div>
     </div>
   </footer>
@@ -95,6 +110,13 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
+    // Tanggal edisi koran hari ini
+    (function () {
+      var s = new Date();
+      document.getElementById("tanggalKoran").textContent =
+        NAMA_HARI[s.getDay()] + ", " + s.getDate() + " " + NAMA_BULAN[s.getMonth()] + " " + s.getFullYear();
+    })();
+
     const grid = document.getElementById("layananGrid");
     const chipsWrap = document.getElementById("filterChips");
     const infoJumlah = document.getElementById("infoJumlah");
@@ -191,21 +213,23 @@
     gambarChips();
     gambarLayanan();
 
-    // Foto polaroid hairstylist
+    // Kolumnis: foto + byline tiap hairstylist, dua kolom di layar lebar
     const hairstylistGrid = document.getElementById("hairstylistGrid");
     HAIRSTYLIST.forEach(function (b) {
       const col = document.createElement("div");
-      col.className = "col";
-      const fig = document.createElement("figure");
-      fig.className = "polaroid";
-      fig.innerHTML =
-        '<img src="' + b.foto + '" alt="' + b.nama + '" loading="lazy">' +
-        "<figcaption>" + b.panggilan + "</figcaption>" +
-        '<div class="sub">' + b.role + " · " + b.pengalaman + "</div>" +
-        "<div class=\"sub\">Spesialis: " + b.spesialis + "</div>" +
-        '<div class="sub">Rating ' + b.rating.toFixed(1) + " / 5.0</div>" +
-        '<div style="text-align:center; margin-top:12px;"><a href="booking.html?hairstylist=' + b.id + '" class="btn btn-outline btn-kecil">Booking sama ' + b.panggilan + "</a></div>";
-      col.appendChild(fig);
+      col.className = "col-lg-6";
+      const artikel = document.createElement("article");
+      artikel.className = "kolumnis";
+      artikel.innerHTML =
+        '<img class="kolumnis-foto" src="' + b.foto + '" alt="' + b.nama + '" loading="lazy">' +
+        '<div>' +
+          '<div class="byline">' + b.panggilan + '<small>Oleh ' + b.nama + "</small></div>" +
+          '<div class="peran"><strong>' + b.role + "</strong> &middot; " + b.pengalaman + "</div>" +
+          '<div class="peran">Spesialis: ' + b.spesialis + "</div>" +
+          '<div class="rating">Rating ' + b.rating.toFixed(1) + " / 5.0</div>" +
+          '<div class="aksi"><a href="booking.html?hairstylist=' + b.id + '" class="btn btn-outline btn-kecil">Booking sama ' + b.panggilan + "</a></div>" +
+        "</div>";
+      col.appendChild(artikel);
       hairstylistGrid.appendChild(col);
     });
   </script>
