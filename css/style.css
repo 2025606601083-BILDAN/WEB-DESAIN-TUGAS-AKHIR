@@ -139,120 +139,39 @@ section { padding: 44px 0; }
 .btn-penuh { width: 100%; }
 .nav-cta { padding: 7px 14px; font-size: 0.84rem; }
 
-/* ---------- Beranda v6.2: berita utama ASIMETRIS (foto miring, teks menimpa) ---------- */
-.berita-pecah { position: relative; padding: 30px 5vw 6px; overflow: hidden; }
-.berita-pecah .foto-berita {
-  margin: 0 0 0 auto; width: 58%;
-  transform: rotate(1.4deg);
+/* ---------- Beranda v6.3: SATU komposisi mengalir, bukan tumpukan blok ----------
+   Tidak ada section, tidak ada blok. Yang ada: judul besar, foto full-bleed,
+   satu kalimat jadwal, daftar harga, satu paragraf prosa, satu tombol. */
+.halaman-depan { padding: 26px 0 46px; }
+.kolom-depan { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.judul-depan {
+  font-size: clamp(2.5rem, 10vw, 4.4rem); font-weight: 800; line-height: 1.04;
+  letter-spacing: -0.01em; margin: 8px 0 26px;
 }
-.berita-pecah .foto-berita img {
-  width: 100%; height: 380px; object-fit: cover; display: block;
-  border: 2px solid var(--tinta);
+.judul-depan em { font-style: normal; color: var(--merah); }
+.foto-depan { margin: 0 0 10px; }
+.foto-depan img { width: 100%; max-height: 80vh; object-fit: cover; display: block; }
+.foto-depan figcaption {
+  max-width: 860px; margin: 10px auto 0; padding: 0 20px;
+  font-size: 0.82rem; color: var(--abu); text-align: right;
 }
-.berita-pecah-teks {
-  position: relative; z-index: 2;
-  width: 66%; margin: -130px 0 0;
-  background: var(--kertas);
-  border-top: 3px solid var(--tinta);
-  padding-top: 20px;
+.jam-buka { font-size: 0.98rem; line-height: 2; margin: 26px 0 30px; }
+.jam-buka .chip-jam { padding: 2px 8px; font-size: 0.8rem; margin: 0 1px; }
+.daftar-depan { margin: 0 0 10px; }
+.tautan-kecil { margin: 0 0 30px; }
+.tautan-kecil a { font-weight: 700; }
+.alasan-prosa { font-size: 1.06rem; line-height: 1.75; margin: 0 0 34px; }
+.btn-depan {
+  display: block; width: 100%; text-align: center;
+  padding: 18px 22px; font-size: 1.08rem;
 }
-.berita-pecah-teks h1 {
-  font-size: clamp(2rem, 5.2vw, 3.3rem); font-weight: 800; line-height: 1.08;
-  margin: 10px 0 14px;
-}
-.berita-pecah-teks h1 em { font-style: normal; color: var(--merah); }
-.berita-pecah-teks .lead { color: var(--abu); font-size: 1.04rem; max-width: 560px; }
-.berita-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 16px; }
-.berita-jam { color: var(--abu); font-size: 0.88rem; margin: 0; }
-.berita-rating { margin-top: 16px; font-size: 0.9rem; font-weight: 600; }
-.berita-rating span { color: var(--abu); font-weight: 400; }
-.foto-kredit { text-align: right; font-size: 0.82rem; color: var(--abu); margin: 16px 0 0; }
-.foto-kredit strong { color: var(--tinta); }
 .kolom-koran { column-count: 2; column-gap: 28px; text-align: left; }
 .kolom-koran p { margin-bottom: 14px; }
 
-/* ---------- Ticker berjalan (pengganti section cara booking) ---------- */
-.ticker {
-  background: var(--tinta); color: var(--kertas);
-  overflow: hidden; margin-top: 34px;
-  border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta);
-}
-.ticker-isi {
-  display: inline-flex; white-space: nowrap;
-  animation: ticker-jalan 24s linear infinite;
-  font-family: var(--font-judul); font-weight: 700; font-size: 0.85rem;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 9px 0;
-}
-.ticker-isi span { padding: 0 16px; }
-.ticker-isi i { color: var(--merah); font-style: normal; }
-@keyframes ticker-jalan { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* ---------- Strip jadwal hitam full-bleed (pengumuman, bukan section) ---------- */
-.strip-jadwal { background: var(--tinta); color: var(--kertas); border-top: 3px solid var(--merah); }
-.strip-jadwal-dalam { max-width: 880px; margin: 0 auto; padding: 28px 20px 30px; }
-.strip-jadwal-label {
-  font-family: var(--font-judul); font-weight: 800; font-size: 1.12rem;
-  letter-spacing: 0.02em; margin: 0 0 14px;
-}
-.strip-jadwal-label .lampu { color: var(--merah); }
-.strip-jadwal .chip-jam {
-  border-color: var(--kertas); color: var(--kertas); background: transparent;
-}
-.strip-jadwal-catatan { color: #cfc9b8; font-size: 0.88rem; margin: 14px 0 18px; max-width: 560px; }
-.btn-kertas { background: var(--kertas); border: 1.5px solid var(--kertas); color: var(--tinta); }
-.btn-kertas:hover { background: var(--merah); border-color: var(--merah); color: #fff; }
 
-/* ---------- Kutipan besar + catatan pinggir (pengganti daftar alasan) ---------- */
-.catatan-redaksi { max-width: 980px; margin: 0 auto; padding: 44px 20px 8px; }
-.kutipan-besar {
-  font-family: var(--font-judul); font-weight: 800;
-  font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.15;
-  margin: 0 0 0 6vw; max-width: 640px;
-}
-.kutipan-besar .tanda-kutip { color: var(--merah); font-size: 1.3em; line-height: 0; }
-.kutipan-besar cite {
-  display: block; font-family: var(--font-isi); font-size: 0.86rem; font-weight: 400;
-  font-style: normal; color: var(--abu); margin-top: 14px; line-height: 1.5;
-}
-.catatan-pinggir { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; margin-top: 34px; }
-.catatan { border-top: 2px solid var(--tinta); padding: 14px 0 20px; }
-.catatan:nth-child(2) { margin-top: 36px; }
-.catatan:nth-child(3) { grid-column: 1 / -1; margin-left: 24%; border-top-style: dashed; }
-.catatan h3 { font-size: 1.05rem; margin-bottom: 4px; }
-.catatan p { color: var(--abu); margin: 0; font-size: 0.93rem; }
 
-/* ---------- Strip populer horizontal (scroll-snap, kartu mengintip) ---------- */
-.populer-wrap { padding: 34px 0 44px; }
-.populer-kepala {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  max-width: 1140px; margin: 0 auto 16px; padding: 0 20px 10px;
-  border-bottom: 2px solid var(--tinta);
-}
-.geser-petunjuk {
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--abu); white-space: nowrap;
-}
-.strip-populer {
-  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-  list-style: none; margin: 0; padding: 4px 20px 16px;
-  scrollbar-width: thin;
-}
-.strip-populer li { flex: 0 0 272px; scroll-snap-align: start; display: flex; }
-.strip-populer .baris-harga {
-  flex: 1; flex-direction: column; align-items: stretch; gap: 8px;
-  background: var(--kertas-putih); border: 2px solid var(--tinta);
-  padding: 18px;
-}
-.strip-populer .baris-harga:hover { border-color: var(--merah); }
-.strip-populer .baris-harga .titik { display: none; }
-.strip-populer .baris-harga .nama { font-size: 1.06rem; }
-.strip-populer .baris-harga .harga-daftar { font-size: 1.35rem; }
-.populer-kaki { max-width: 1140px; margin: 6px auto 0; padding: 0 20px; }
-.populer-kaki a { font-weight: 700; }
 
-/* ---------- Bar bawah nempel (HP saja) ---------- */
-.bar-bawah { display: none; }
 
 /* ---------- Iklan baris (daftar harga) ---------- */
 .daftar-harga { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--tinta); }
@@ -275,7 +194,7 @@ a.baris-harga:hover { background: var(--kertas-putih); color: inherit; }
   text-transform: uppercase; letter-spacing: 0.06em;
 }
 
-/* Chip jam (diisi JS; di strip hitam warnanya dibalik lewat .strip-jadwal .chip-jam) */
+/* Chip jam (diisi JS) */
 .chip-jam {
   display: inline-block; border: 1.5px solid var(--tinta);
   color: var(--tinta); border-radius: 0;
@@ -591,10 +510,6 @@ footer { margin-top: 20px; }
 @media (max-width: 991px) {
   .panel-ringkasan { position: static; margin-top: 20px; }
   .kolom-koran { column-count: 1; }
-  .berita-pecah .foto-berita { width: 74%; }
-  .berita-pecah .foto-berita img { height: 300px; }
-  .berita-pecah-teks { width: 78%; margin-top: -110px; }
-  .catatan:nth-child(3) { margin-left: 12%; }
 }
 @media (max-width: 767px) {
   section { padding: 34px 0; }
@@ -618,27 +533,9 @@ footer { margin-top: 20px; }
   .step + .step { border-left: none; border-top: 1px solid var(--border); }
   .kolumnis-foto { flex-basis: 88px; width: 88px; height: 104px; }
   .kotak-cari input { min-width: 0; width: 100%; }
-  /* Beranda v6.2 di HP: hero menumpuk, kutipan & catatan menjorok beda-beda */
-  .berita-pecah { padding: 18px 16px 4px; }
-  .berita-pecah .foto-berita { width: 100%; transform: rotate(1deg); }
-  .berita-pecah .foto-berita img { height: 230px; }
-  .berita-pecah-teks { width: 94%; margin-top: -64px; padding-top: 16px; }
-  .berita-pecah-teks h1 { font-size: 1.85rem; }
-  .kutipan-besar { margin-left: 0; }
-  .catatan-redaksi { padding: 34px 16px 4px; }
-  .catatan-pinggir { grid-template-columns: 1fr; }
-  .catatan:nth-child(2) { margin-top: 0; margin-left: 22px; }
-  .catatan:nth-child(3) { grid-column: auto; margin-left: 44px; }
-  .strip-populer li { flex-basis: 252px; }
-  /* Bar bawah nempel + ruang kaki supaya footer tidak ketutup */
-  body.halaman-beranda { padding-bottom: 76px; }
-  .bar-bawah {
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
-    background: var(--kertas-putih); border-top: 2px solid var(--tinta);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-  }
-  .bar-bawah .btn { width: 100%; }
-  body.halaman-beranda #wrapperToast { bottom: 88px; }
+  /* Beranda v6.3 di HP: kolom lebih sempit, judul tetap besar */
+  .kolom-depan { padding: 0 16px; }
+  .foto-depan figcaption { text-align: left; }
 }
 
 

@@ -2,6 +2,12 @@
 
 Semua perubahan penting di repo ini dicatat di sini.
 
+## [6.3.0] — 8 Desember 2026
+
+- Perombakan beranda lagi (masalah: v6.2 masih menumpuk blok — ticker, strip hitam, pull-quote, strip geser, sticky bar; selang-seling penempatan itu sendiri juga pola AI). Konsep blok/section dihapus total dari beranda: halaman kini SATU komposisi mengalir, bukan tumpukan blok — variasi datang dari jenis konten dan kontras kepadatan, bukan dari variasi penempatan.
+- Beranda kini hanya: headline besar saja (tanpa kicker/lead/tombol), foto full-bleed + satu baris caption, jadwal sebagai satu kalimat mengalir (tanggal + chip jam inline), layanan populer sebagai daftar harga ringkas (garis titik-titik, harga merah), tiga alasan sebagai satu paragraf prosa, dan satu tombol hitam besar full-width "Booking Sekarang". Cara booking 3 langkah dihapus dari beranda (sudah ada di halaman booking).
+- Dihapus: ticker/marquee, sticky bottom bar, strip jadwal hitam, pull-quote, strip geser horizontal, hero asimetris, dan semua aturan CSS v6.2 terkait. Logika JS tidak disentuh; hook #tanggalKoran, #papanTanggal, #chipJamHariIni, #populerList tetap.
+
 ## [6.2.0] — 8 Desember 2026
 
 - Perombakan tumpukan beranda (masalah: deretan section `kicker + h2 + paragraf` dengan latar `.section-alt` bergantian masih terbaca seperti template AI). Beranda tidak lagi berupa deretan section yang sama: pola `section-head` dan latar `.section-alt` dihapus dari beranda.
